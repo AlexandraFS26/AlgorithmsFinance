@@ -29,12 +29,16 @@ def black_scholes_call(S0, K, r, sigma, T):
     return S0 * N.cdf(d1) - K * exp(-r * T) * N.cdf(d1 - vol)
 
 
-def price_call_mc_sums(S0, K, r, sigma, T, draws):
-    """One pass with running sums s, s2 of the undiscounted payoff; discount once at the end."""
+def _mu_vol(S0, K, r, sigma, T):
+    """Raise ValueError unless S0, K, sigma, T > 0; return (mu, vol) with S_T = exp(mu + vol * z)."""
     if min(S0, K, sigma, T) <= 0:
         raise ValueError("S0, K, sigma and T must be positive")
-    mu = log(S0) + (r - sigma * sigma / 2) * T  # S_T = exp(mu + vol * z)
-    vol = sigma * sqrt(T)
+    return log(S0) + (r - sigma * sigma / 2) * T, sigma * sqrt(T)
+
+
+def price_call_mc_sums(S0, K, r, sigma, T, draws):
+    """One pass with running sums s, s2 of the undiscounted payoff; discount once at the end."""
+    mu, vol = _mu_vol(S0, K, r, sigma, T)
     e = exp
     m, s, s2 = 0, 0.0, 0.0
     for z in draws:
@@ -54,10 +58,7 @@ def price_call_mc_sums(S0, K, r, sigma, T, draws):
 
 def price_call_mc_welford(S0, K, r, sigma, T, draws):
     """Welford's update of mean and M = sum of squared deviations; no cancellation, so M >= 0."""
-    if min(S0, K, sigma, T) <= 0:
-        raise ValueError("S0, K, sigma and T must be positive")
-    mu = log(S0) + (r - sigma * sigma / 2) * T
-    vol = sigma * sqrt(T)
+    mu, vol = _mu_vol(S0, K, r, sigma, T)
     e = exp
     k, mean, M = 0, 0.0, 0.0
     for z in draws:
