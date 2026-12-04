@@ -1,0 +1,12 @@
+Operating system: Microsoft Windows NT 10.0.26200.0 (x64)
+Processor: AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD
+Logical processors: 12
+Shell: Windows PowerShell 5.1.26100.9444
+Python: CPython 3.13 (observed from the reported test traceback and cache tags)
+Runtime dependencies: Python standard library only
+Test dependency: pytest 9.2.0
+Python executable during final inspection: C:\Users\zeyne\OneDrive\Desktop\Algorithms in Finance\.venv\Scripts\python.exe
+Random seed: 42
+Timing method: time.perf_counter, one warm-up, three repeats, median reported
+Memory method: tracemalloc in separate generator and list runs
+
