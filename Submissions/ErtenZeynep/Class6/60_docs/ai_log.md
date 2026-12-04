@@ -12,4 +12,7 @@ Stage 4 | Accepted | Implement the baseline with one pass and running payoff sum
 Stage 4 | Accepted | Preserve the verified baseline and add Welford as a separate function | Improves numerical stability while retaining the required original version.
 Stage 4 | Accepted | Alternate pricer order and keep generation outside estimation timing | Makes the required local comparison fair and reproducible.
 Stage 4 | Accepted | Measure streamed and stored draws in separate tracemalloc runs | Includes list allocation while preventing cross-run peak contamination.
+Stage 5 | Accepted | Report ratio-based convergence instead of adding a plot | The task permits ratios and the minimal-code rule discourages unnecessary figures.
+Stage 5 | Accepted | Add a direct seeded-price reproducibility test | Closes the explicit same-seed, same-result requirement.
+Stage 5 | Accepted | Omit a dashboard | The task requests minimal code and does not name a dashboard deliverable.
 

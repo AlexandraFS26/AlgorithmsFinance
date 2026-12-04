@@ -14,6 +14,7 @@ Branch: `Erten_Zeynep_Assignment2`
 | Stage 4 memory | Pending | At `m = 1000000`, generator peak was `3328` bytes and list peak was `32450976` bytes; results were identical |
 
 Latest full correctness command: `python -m pytest -q` reported `30 passed in 0.69s` after the configuration-loader refactor.
+Final correctness command: `python -m pytest -q` reported `32 passed in 0.66s` after documentation cleanup and the direct seeded-price test.
 
 The recorded terminal output showed only project-scoped files in both commits. Git's LF-to-CRLF messages were informational Windows line-ending warnings, not failures.
 

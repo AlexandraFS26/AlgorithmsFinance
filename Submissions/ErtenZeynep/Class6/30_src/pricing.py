@@ -24,7 +24,8 @@ def black_scholes_call(
     volatility_scale = sigma * sqrt(T)
     d1 = (log(S0 / K) + (r + 0.5 * sigma**2) * T) / volatility_scale
     d2 = d1 - volatility_scale
-    return S0 * _STANDARD_NORMAL.cdf(d1) - K * exp(-r * T) * _STANDARD_NORMAL.cdf(d2)
+    discounted_strike = K * exp(-r * T)
+    return S0 * _STANDARD_NORMAL.cdf(d1) - discounted_strike * _STANDARD_NORMAL.cdf(d2)
 
 
 def price_call_mc(

@@ -113,12 +113,33 @@ def test_black_scholes_running_case(settings: dict[str, Any]) -> None:
 
 
 @pytest.mark.parametrize("pricer_name", PRICER_NAMES)
+def test_same_seed_repeats_same_price(
+    pricer_name: str, settings: dict[str, Any]
+) -> None:
+    # Rule: AlgorithmsFinance_Slides6-Lab.pdf, page 3.
+    first = _price(
+        pricer_name,
+        settings,
+        normal_draws(settings["coverage_sample_size"], settings["random_seed"]),
+    )
+    second = _price(
+        pricer_name,
+        settings,
+        normal_draws(settings["coverage_sample_size"], settings["random_seed"]),
+    )
+    assert first == second
+
+
+@pytest.mark.parametrize("pricer_name", PRICER_NAMES)
 def test_confidence_interval_coverage(
     pricer_name: str, settings: dict[str, Any]
 ) -> None:
     # Rule: AlgorithmsFinance_Slides6-Lab.pdf, page 3.
     covered = 0
-    for seed in range(settings["coverage_seed_start"], settings["coverage_seed_end"] + 1):
+    seeds = range(
+        settings["coverage_seed_start"], settings["coverage_seed_end"] + 1
+    )
+    for seed in seeds:
         draws = normal_draws(settings["coverage_sample_size"], seed)
         estimate, standard_error = _price(pricer_name, settings, draws)
         radius = settings["confidence_z"] * standard_error

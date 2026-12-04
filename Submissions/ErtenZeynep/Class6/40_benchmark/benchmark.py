@@ -27,7 +27,9 @@ CSV_FIELDS = (
     "standard_error",
 )
 
-Pricer = Callable[[float, float, float, float, float, Iterable[float]], tuple[float, float]]
+Pricer = Callable[
+    [float, float, float, float, float, Iterable[float]], tuple[float, float]
+]
 
 
 def _market_arguments(settings: dict[str, Any]) -> tuple[float, ...]:
@@ -95,10 +97,26 @@ def _runtime_rows(settings: dict[str, Any]) -> list[dict[str, Any]]:
                 estimation_seconds = perf_counter() - estimation_start
 
                 rows.append(
-                    _row(version, m, settings["random_seed"], repeat, "generation", generation_seconds, None)
+                    _row(
+                        version,
+                        m,
+                        settings["random_seed"],
+                        repeat,
+                        "generation",
+                        generation_seconds,
+                        None,
+                    )
                 )
                 rows.append(
-                    _row(version, m, settings["random_seed"], repeat, "estimation", estimation_seconds, result)
+                    _row(
+                        version,
+                        m,
+                        settings["random_seed"],
+                        repeat,
+                        "estimation",
+                        estimation_seconds,
+                        result,
+                    )
                 )
                 rows.append(
                     _row(
@@ -124,7 +142,15 @@ def _accuracy_rows(settings: dict[str, Any]) -> list[dict[str, Any]]:
         )
         grid_result = price_call_mc_welford(*market, grid_draws(m))
         rows.append(
-            _row("welford", m, settings["random_seed"], 1, "accuracy", None, random_result)
+            _row(
+                "welford",
+                m,
+                settings["random_seed"],
+                1,
+                "accuracy",
+                None,
+                random_result,
+            )
         )
         rows.append(_row("grid", m, None, 1, "accuracy", None, grid_result))
     return rows

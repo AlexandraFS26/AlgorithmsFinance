@@ -14,6 +14,11 @@ python -c "import pricing"
 echo "[40] Benchmark"
 python 40_benchmark/benchmark.py
 python 40_benchmark/memory.py
-echo "[50] Results - pending Stage 5"
-echo "[60] Report - pending Stage 5"
+echo "[50] Results"
+test -f 50_results/raw/benchmark.csv
+test -f 50_results/raw/memory.csv
+echo "[60] Report"
+test -f README.md
+test -f 60_docs/report.md
+test -f 50_results/environment.txt
 
