@@ -1,0 +1,4 @@
+# No external dataset is supplied; all draws are generated synthetically.
+data_path: null
+task_path: AlgorithmsFinance_Slides6-Lab.pdf
+
