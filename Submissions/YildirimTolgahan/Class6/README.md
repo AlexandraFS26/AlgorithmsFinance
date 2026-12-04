@@ -23,7 +23,7 @@ needs about half the time.
 
 Seconds per path are roughly constant (version 2: 1.0e-7): the cost is Θ(m). Drawing now costs more
 than estimating; the lab prescribes `inv_cdf`, so that part stays. In `results.csv` version 2 is
-labelled `welford`. Peak traced memory at m = 1e6: 0.4 MB streamed (one block), 32.7 MB stored.
+labelled `welford`. Peak traced memory at m = 1e6: 0.3 MB streamed (one block), 32.7 MB stored.
 
 ## Grid
 
