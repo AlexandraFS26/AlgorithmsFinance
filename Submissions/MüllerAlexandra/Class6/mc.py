@@ -4,7 +4,7 @@ import math
 import random
 from statistics import NormalDist
 
-_PHI_INV = NormalDist().inv_cdf
+_N = NormalDist()
 
 
 def normal_draws(m, seed):
@@ -13,23 +13,51 @@ def normal_draws(m, seed):
     random() returns u in [0, 1); inv_cdf(0) is undefined, so u = 0 is redrawn.
     """
     rng = random.Random(seed)
+    inv_cdf = _N.inv_cdf
     for _ in range(m):
         u = rng.random()
         while u == 0.0:
             u = rng.random()
-        yield _PHI_INV(u)
+        yield inv_cdf(u)
 
 
 def black_scholes_call(S0, K, r, sigma, T):
     """Known answer for the checks."""
-    raise NotImplementedError
+    d1 = (math.log(S0 / K) + (r + sigma * sigma / 2) * T) / (sigma * math.sqrt(T))
+    d2 = d1 - sigma * math.sqrt(T)
+    return S0 * _N.cdf(d1) - K * math.exp(-r * T) * _N.cdf(d2)
+
+
+def _check(S0, K, sigma, T):
+    if min(S0, K, sigma, T) <= 0:
+        raise ValueError("S0, K, sigma and T must be positive")
 
 
 def price_call_mc(S0, K, r, sigma, T, draws):
-    """Version 1: running sums s and s2. Returns (estimate, standard_error)."""
-    raise NotImplementedError
+    """Version 1: running sums s and s2 of the discounted payoffs Y.
+
+    Returns (estimate, standard_error); Theta(m) time, Theta(1) extra space.
+    """
+    _check(S0, K, sigma, T)
+    disc = math.exp(-r * T)
+    a = S0 * math.exp((r - sigma * sigma / 2) * T)   # S_T = a * exp(b * Z)
+    b = sigma * math.sqrt(T)
+    exp = math.exp
+    m = 0
+    s = s2 = 0.0
+    for z in draws:
+        st = a * exp(b * z)
+        y = disc * (st - K) if st > K else 0.0
+        m += 1
+        s += y
+        s2 += y * y
+    if m < 2:
+        raise ValueError("need at least 2 draws")
+    c = s / m
+    var = max(s2 - m * c * c, 0.0) / (m - 1)   # rounding can push s2 - m*c^2 below 0
+    return c, math.sqrt(var / m)
 
 
 def price_call_mc_welford(S0, K, r, sigma, T, draws):
-    """Version 2: Welford's update. Returns (estimate, standard_error)."""
+    """Version 2: Welford's update; no cancellation between two large sums."""
     raise NotImplementedError
