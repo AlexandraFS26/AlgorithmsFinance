@@ -43,3 +43,25 @@ def price_call_mc_sums(S0, K, r, sigma, T, draws):
     var = max(s2 - m * mean * mean, 0.0) / (m - 1)
     disc = exp(-r * T)
     return disc * mean, disc * sqrt(var / m)
+
+
+def price_call_mc_welford(S0, K, r, sigma, T, draws):
+    """Welford's update of mean and M = sum of squared deviations; no cancellation, so M >= 0."""
+    if min(S0, K, sigma, T) <= 0:
+        raise ValueError("S0, K, sigma and T must be positive")
+    mu = log(S0) + (r - sigma * sigma / 2) * T
+    vol = sigma * sqrt(T)
+    e = exp
+    k, mean, M = 0, 0.0, 0.0
+    for z in draws:
+        y = e(mu + vol * z) - K
+        if y < 0:
+            y = 0.0
+        k += 1
+        d = y - mean
+        mean += d / k
+        M += d * (y - mean)
+    if k < 2:
+        raise ValueError("need at least two draws")
+    disc = exp(-r * T)
+    return disc * mean, disc * sqrt(M / (k - 1) / k)
