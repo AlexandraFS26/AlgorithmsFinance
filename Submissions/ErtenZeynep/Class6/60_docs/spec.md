@@ -53,5 +53,6 @@
 - Deliver short run instructions, grid-question answers, and an AI-assistance record (page 9).
 - No dashboard is required; the task explicitly asks for minimal functioning code (page 8).
 - Assumption: the baseline public name is `price_call_mc`; the revision will use a distinct Welford-specific name because page 4 requires both versions but does not name the revision.
+- Assumption: invalid task inputs raise `ValueError`; the task requires an error but does not prescribe its Python type.
 - Ambiguity resolved by user: use `Submissions/ErtenZeynep/Class6/` rather than the original `Assignment2/` folder.
 
