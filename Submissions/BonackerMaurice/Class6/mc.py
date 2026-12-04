@@ -1,0 +1,45 @@
+"""Monte Carlo price of a European call on synthetic draws (Class 6 lab), standard library only."""
+from math import exp, log, sqrt
+from random import Random
+from statistics import NormalDist
+
+N = NormalDist()
+
+
+def normal_draws(m, seed):
+    """Yield m standard normal draws by inversion; u = 0 is redrawn because inv_cdf(0) is undefined."""
+    rand, inv = Random(seed).random, N.inv_cdf
+    for _ in range(m):
+        u = rand()
+        while u == 0.0:
+            u = rand()
+        yield inv(u)
+
+
+def black_scholes_call(S0, K, r, sigma, T):
+    vol = sigma * sqrt(T)
+    d1 = (log(S0 / K) + (r + sigma * sigma / 2) * T) / vol
+    return S0 * N.cdf(d1) - K * exp(-r * T) * N.cdf(d1 - vol)
+
+
+def price_call_mc_sums(S0, K, r, sigma, T, draws):
+    """One pass with running sums s, s2 of the undiscounted payoff; discount once at the end."""
+    if min(S0, K, sigma, T) <= 0:
+        raise ValueError("S0, K, sigma and T must be positive")
+    mu = log(S0) + (r - sigma * sigma / 2) * T  # S_T = exp(mu + vol * z)
+    vol = sigma * sqrt(T)
+    e = exp
+    m, s, s2 = 0, 0.0, 0.0
+    for z in draws:
+        y = e(mu + vol * z) - K
+        if y > 0:
+            s += y
+            s2 += y * y
+        m += 1
+    if m < 2:
+        raise ValueError("need at least two draws")
+    mean = s / m
+    # Equal payoffs make s2 - m*mean^2 a cancellation that rounding can push below 0.
+    var = max(s2 - m * mean * mean, 0.0) / (m - 1)
+    disc = exp(-r * T)
+    return disc * mean, disc * sqrt(var / m)
