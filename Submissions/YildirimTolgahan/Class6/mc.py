@@ -1,0 +1,70 @@
+"""Class 6 lab: Monte Carlo price of a European call. Standard library only."""
+import random
+from math import exp, inf, log, sqrt
+from statistics import NormalDist
+
+INV, CDF = NormalDist().inv_cdf, NormalDist().cdf
+
+
+def normal_draws(m, seed):
+    rnd = random.Random(seed).random
+    for _ in range(m):
+        u = rnd()
+        while u == 0.0:                 # inv_cdf(0) is undefined: draw again
+            u = rnd()
+        yield INV(u)
+
+
+def grid_draws(m):
+    for i in range(1, m + 1):
+        yield INV((i - 0.5) / m)
+
+
+def black_scholes_call(S0, K, r, sigma, T):
+    v = sigma * sqrt(T)
+    d1 = (log(S0 / K) + (r + sigma * sigma / 2) * T) / v
+    return S0 * CDF(d1) - K * exp(-r * T) * CDF(d1 - v)
+
+
+def _setup(S0, K, r, sigma, T):
+    """S_T = a * exp(b * Z); d is the discount factor. Also rejects NaN."""
+    if not (0 < S0 < inf and 0 < K < inf and 0 < sigma < inf and 0 < T < inf):
+        raise ValueError("S0, K, sigma and T must be positive")
+    return S0 * exp((r - sigma * sigma / 2) * T), sigma * sqrt(T), exp(-r * T)
+
+
+def price_call_mc_sums(S0, K, r, sigma, T, draws):
+    """Version 1: running sums of the payoff and its square, as on the slide."""
+    a, b, d = _setup(S0, K, r, sigma, T)
+    m, s, s2 = 0, 0.0, 0.0
+    for z in draws:
+        m += 1
+        y = a * exp(b * z) - K
+        if y > 0:
+            s += y
+            s2 += y * y
+    if m < 2:
+        raise ValueError("need at least two draws")
+    c = s / m
+    return d * c, d * sqrt(max(s2 - m * c * c, 0.0) / (m - 1) / m)   # rounding can make it negative
+
+
+def price_call_mc(S0, K, r, sigma, T, draws):
+    """Version 2: Welford's update on the positive payoffs; the zero payoffs are merged at the end."""
+    a, b, d = _setup(S0, K, r, sigma, T)
+    zs = log(K / a) / b                 # the payoff is zero exactly when z <= zs
+    m, k, mean, M = 0, 0, 0.0, 0.0
+    for z in draws:
+        m += 1
+        if z <= zs:                     # out of the money: no exp, no update
+            continue
+        y = a * exp(b * z) - K
+        k += 1
+        delta = y - mean
+        mean += delta / k
+        M += delta * (y - mean)
+    if m < 2:
+        raise ValueError("need at least two draws")
+    # k payoffs with this mean plus m - k zeros: squared deviations about the joint mean k/m * mean
+    M += k * (m - k) / m * mean * mean
+    return d * mean * k / m, d * sqrt(M / (m - 1) / m)
