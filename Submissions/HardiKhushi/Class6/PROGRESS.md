@@ -36,3 +36,52 @@
   files; no implementation, benchmark or upload is part of this batch.
 - Next: after the approved Step 1 commit, implement the random
   generator, Black-Scholes and sums pricer. Welford remains a later revision.
+
+## Editor visibility (4 December 2026)
+
+- Copied the five Step 1 files from commit `066b4b0` into the original
+  repository's previously empty Class6 folder so they appear in the user's
+  existing editor. The Python files are byte-for-byte identical to the commit.
+- This folder is a visibility copy. The authoritative Class6 branch and future
+  commits remain in the separate `work/class6-checkout` working copy described
+  in chat. The original checkout still has its earlier Assignment1 merge.
+- No merge resolution, staging, branch switch, implementation or new commit
+  was performed. Keep future approved Class6 changes synchronized here.
+
+## Step 2: original sums pricer (4 December 2026)
+
+- The user authorized moving to this implementation step and approved its
+  local checkpoint commit on 4 December 2026. Scope: the two implementation
+  files and the progress/AI records; Welford and benchmarks remain deferred.
+- Implemented `normal_draws` with a local seeded RNG, inverse-normal CDF,
+  rejection of a zero uniform, and exactly m yielded draws. Bound the uniform
+  and inverse-CDF functions once per generator.
+- Implemented `black_scholes_call` and `price_call_mc_sums`. The pricer computes
+  drift, volatility scale and discount once, then accumulates discounted
+  payoffs and their squares in one pass. Cost is O(m) time, O(1) extra space.
+- Input checks follow the specified positive parameters and minimum draw
+  count; zero and negative interest rates remain valid. No new files, helper
+  functions, options or dependencies were added. Test code is unchanged.
+- All 12 test methods pass when selecting the completed sums pricer, including
+  the 200-seed coverage and 100,000-draw distribution checks. Reproduce from
+  this folder with:
+
+  ```sh
+  python3 -B -c "import unittest, test_pricing as t; t.PRICERS = (t.price_call_mc_sums,); unittest.main(module=t, verbosity=2)"
+  ```
+
+- The unchanged full-suite command still reports 18 errors, all from the
+  deliberately deferred `price_call_mc` Welford placeholder. No assertion
+  failures occurred. Both the expected values and tolerances remain unchanged.
+- Results: Black-Scholes 9.925053717274437; five-draw estimate
+  10.084944717243623 and SE 6.921700601338105; seven-zero estimate
+  1.9409234154432045 and SE 0.0.
+- Observed the intended rounding issue: the seven-identical-payoff variance
+  numerator was -3.552713678800501e-15. Clamping it to zero prevents an invalid
+  square root; Welford will address the underlying cancellation in Step 3.
+- Verification passed: Python syntax, Git whitespace checks, unchanged test
+  source, exact synchronization of both Class6 copies, and scope restricted to
+  four existing files. No files or folders were added and nothing was staged.
+  The original Git index, branch head and merge files are byte-for-byte unchanged.
+- Next: add Welford and rerun the same tests against both completed
+  implementations. Step 3 will require its own review and commit approval.
