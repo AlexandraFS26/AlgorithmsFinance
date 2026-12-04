@@ -1,0 +1,34 @@
+test_running_case (tests.test_mc.TestBlackScholes.test_running_case) ... ok
+test_symmetric_and_count (tests.test_mc.TestGridDraws.test_symmetric_and_count) ... ok
+test_values (tests.test_mc.TestGridDraws.test_values) ... ok
+test_count (tests.test_mc.TestNormalDraws.test_count) ... ok
+test_inversion_of_seeded_uniforms (tests.test_mc.TestNormalDraws.test_inversion_of_seeded_uniforms) ... ok
+test_mean (tests.test_mc.TestNormalDraws.test_mean) ... ok
+test_same_seed_same_draws (tests.test_mc.TestNormalDraws.test_same_seed_same_draws) ... ok
+test_share_below_1_96 (tests.test_mc.TestNormalDraws.test_share_below_1_96) ... ok
+test_u_zero_is_redrawn (tests.test_mc.TestNormalDraws.test_u_zero_is_redrawn) ... ok
+test_variance (tests.test_mc.TestNormalDraws.test_variance) ... ok
+test_any_iterable_single_pass (tests.test_mc.TestSums.test_any_iterable_single_pass) ... ok
+test_coverage_200_seeds (tests.test_mc.TestSums.test_coverage_200_seeds) ... ok
+test_fewer_than_two_draws_is_error (tests.test_mc.TestSums.test_fewer_than_two_draws_is_error) ... ok
+test_huge_strike_gives_zero (tests.test_mc.TestSums.test_huge_strike_gives_zero) ... ok
+test_negative_rate_is_allowed (tests.test_mc.TestSums.test_negative_rate_is_allowed) ... ok
+test_nonpositive_parameters_are_errors (tests.test_mc.TestSums.test_nonpositive_parameters_are_errors) ... ok
+test_same_seed_same_result (tests.test_mc.TestSums.test_same_seed_same_result) ... ok
+test_seven_zero_draws (tests.test_mc.TestSums.test_seven_zero_draws) ... ok
+test_slide_trace_five_draws (tests.test_mc.TestSums.test_slide_trace_five_draws) ... ok
+test_any_iterable_single_pass (tests.test_mc.TestWelford.test_any_iterable_single_pass) ... ok
+test_coverage_200_seeds (tests.test_mc.TestWelford.test_coverage_200_seeds) ... ok
+test_default_pricer_is_welford (tests.test_mc.TestWelford.test_default_pricer_is_welford) ... ok
+test_fewer_than_two_draws_is_error (tests.test_mc.TestWelford.test_fewer_than_two_draws_is_error) ... ok
+test_huge_strike_gives_zero (tests.test_mc.TestWelford.test_huge_strike_gives_zero) ... ok
+test_negative_rate_is_allowed (tests.test_mc.TestWelford.test_negative_rate_is_allowed) ... ok
+test_nonpositive_parameters_are_errors (tests.test_mc.TestWelford.test_nonpositive_parameters_are_errors) ... ok
+test_same_seed_same_result (tests.test_mc.TestWelford.test_same_seed_same_result) ... ok
+test_seven_zero_draws (tests.test_mc.TestWelford.test_seven_zero_draws) ... ok
+test_slide_trace_five_draws (tests.test_mc.TestWelford.test_slide_trace_five_draws) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.342s
+
+OK
