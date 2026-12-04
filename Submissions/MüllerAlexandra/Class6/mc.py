@@ -21,6 +21,13 @@ def normal_draws(m, seed):
         yield inv_cdf(u)
 
 
+def grid_draws(m):
+    """Yield Z_i = inv_cdf((i - 1/2) / m), i = 1..m: an evenly spaced grid in u."""
+    inv_cdf = _N.inv_cdf
+    for i in range(1, m + 1):
+        yield inv_cdf((i - 0.5) / m)
+
+
 def black_scholes_call(S0, K, r, sigma, T):
     """Known answer for the checks."""
     d1 = (math.log(S0 / K) + (r + sigma * sigma / 2) * T) / (sigma * math.sqrt(T))

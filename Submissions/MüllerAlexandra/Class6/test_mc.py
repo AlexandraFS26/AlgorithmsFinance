@@ -6,7 +6,7 @@ Run: python -m unittest -v test_mc
 import math
 import unittest
 
-from mc import black_scholes_call, normal_draws, price_call_mc, price_call_mc_welford
+from mc import black_scholes_call, grid_draws, normal_draws, price_call_mc, price_call_mc_welford
 
 CASE = (100.0, 100.0, 0.04, 0.20, 1.0)   # S0, K, r, sigma, T
 BS = 9.9251
@@ -111,6 +111,23 @@ class TestNormalDraws(unittest.TestCase):
     def test_share_below_1_96(self):  # se = sqrt(0.975 * 0.025 / n) = 0.0005
         share = sum(x < 1.96 for x in self.z) / len(self.z)
         self.assertAlmostEqual(share, 0.975, delta=0.002)
+
+
+class TestGridDraws(unittest.TestCase):
+    def test_count_sorted_symmetric(self):
+        # u_i = (i - 1/2)/m is symmetric around 1/2, so Z_i = -Z_{m+1-i}.
+        z = list(grid_draws(1000))
+        self.assertEqual(len(z), 1000)
+        self.assertEqual(z, sorted(z))
+        for a, b in zip(z, reversed(z)):
+            self.assertAlmostEqual(a, -b, delta=1e-12)
+
+    def test_middle_point_of_odd_grid_is_zero(self):
+        self.assertAlmostEqual(list(grid_draws(5))[2], 0.0, delta=1e-12)
+
+    def test_unchanged_pricer_accepts_grid(self):
+        est, _ = price_call_mc_welford(*CASE, grid_draws(100_000))
+        self.assertAlmostEqual(est, BS, delta=0.01)   # grid error is far below 0.01 at m = 1e5
 
 
 if __name__ == "__main__":
