@@ -42,3 +42,19 @@
   Welford produced the accurate standard error for the demonstrated case.
 - The user approved the Step 3 local checkpoint commit on 4 December 2026.
   No benchmark measurements or upload are included.
+
+## Step 4 assistance
+
+- Added the specified midpoint inverse-normal generator, one focused test,
+  and the required comparison script and raw CSV. Kept pricing unchanged
+  and used Welford for both sampling methods so the comparison concerns
+  sampling rather than variance algorithms.
+- Used error ratios instead of a plot to keep the submission within the
+  standard library. Recorded actual non-monotone random errors, the m=100
+  exception, and the rounded-reference limitation without changing seed 42.
+- Clarified that the deterministic grid's reported SE is not a valid
+  integration-error estimate; repeating its interval does not measure
+  confidence-interval coverage. Explained the 12-dimensional grid size
+  and the relation to quasi-Monte Carlo without implementing extra methods.
+- The user explicitly approved the Step 4 local checkpoint commit on
+  4 December 2026. Timing measurements and upload are outside that checkpoint.

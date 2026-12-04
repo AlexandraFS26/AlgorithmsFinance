@@ -119,3 +119,73 @@
   unchanged. Step 3 was reviewed and approved for a local checkpoint.
 - Next: implement the midpoint grid and compare its errors with seed-42
   random draws. Step 4 will receive its own review and commit approval.
+
+## Step 4: midpoint grid comparison (4 December 2026)
+
+- Step 3 was committed as `1fee1ac`. The user reviewed Step 4 and explicitly
+  approved its local commit on 4 December 2026, before starting Step 5.
+  Work remains scoped to Class6.
+- Added `grid_draws(m)`: yields inverse-normal quantiles at (i - 0.5) / m,
+  for i=1,...,m. These midpoints avoid the undefined endpoint quantiles.
+- Added one grid test with known normal quantiles for four midpoints and
+  the single-midpoint boundary. It failed at the placeholder before the
+  implementation. All 13 earlier tests and their tolerances are preserved;
+  the complete `python3 -B -m unittest -v` run passes all 14 tests.
+- Added only the required Class6 `benchmark.py` and `results/results.csv`.
+  The script writes CSV to standard output; run from Class6 with
+  `python3 -B benchmark.py > results/results.csv` when intentionally
+  regenerating the output. The saved CSV was created without overwriting
+  prior results and contains 10 actual accuracy rows, one per sampling
+  method and required sample size. Runtime fields are blank, not measured.
+- Both sampling methods use the unchanged Welford pricer. CSV version
+  `Welford` means random inverse-CDF draws, seed 42; `grid` means midpoint
+  draws processed by Welford, with seed blank. The extra `absolute_error`
+  column records abs(estimate - 9.9251), as requested by the slides.
+
+### Measured errors against the slide's rounded reference 9.9251
+
+| m | Random error (seed 42) | Grid error |
+| ---: | ---: | ---: |
+| 10 | 3.4059578148443554 | 0.42833653632414936 |
+| 100 | 0.020955135923649948 | 0.03745734156281344 |
+| 1,000 | 0.7092485985592436 | 0.0036641578570044686 |
+| 10,000 | 0.01570746755538366 | 0.00040261727856183427 |
+| 100,000 | 0.026390413952697145 | 0.00008181975940857455 |
+
+- For E_m approximately proportional to m**(-p), estimate
+  p = log(E_m / E_(10m)) / log(10). The four grid exponents are
+  1.0582, 1.0096, 0.9591 and 0.6920; the random exponents are
+  2.2109, -1.5295, 1.6547 and -0.2253. Negative values mean the realized
+  error increased, not that the implementation must be wrong.
+- Across the full factor of 10,000 in m, the endpoint exponents are
+  p=0.9297 for grid and p=0.5277 for random. The grid converges faster over
+  this range, but random happens to be closer at m=100. One random seed
+  does not establish a general convergence law. The rounded reference is
+  about 0.0000462827 above the full Black-Scholes value, affecting the
+  smallest observed grid errors and their estimated rates.
+
+### Grid questions
+
+- The reported grid SE is sample payoff deviation divided by sqrt(m).
+  Its usual independent-random-sampling justification does not apply to a
+  deterministic grid. It is not a valid quadrature error estimate or a
+  justification for nominal 95 percent confidence intervals.
+- A seed has no effect: `grid_draws` has no random state or seed argument.
+  At m=1000 the repeated interval is [9.028863055726031,
+  10.81400862855996]. It contains 9.9251, so repeating it 200 times gives
+  200 containments. These are identical intervals, not a coverage experiment.
+- A monthly path has 12 dimensions; 10 values per dimension require
+  10**12 = 1,000,000,000,000 Cartesian-grid points. A one-dimensional grid
+  can work very well here, but full grids grow exponentially in dimension.
+  Quasi-Monte Carlo uses low-discrepancy point sets without enumerating
+  every Cartesian combination; its benefit still depends on the integrand
+  and effective dimension. Implementing QMC is not required by this lab.
+- Verification passed: syntax, whitespace, preservation of all 13 earlier
+  tests, unchanged pricing and random generation, 10 valid CSV rows, exact
+  synchronization of both copies, and scope restricted to four modified
+  files plus the required script and CSV. Only the required results folder
+  was added. Nothing was staged or committed. The original Git index,
+  branch head and merge files remain byte-for-byte unchanged.
+- Next: extend the same benchmark script for the required local runtime
+  and accuracy measurements of both pricers. Step 5 needs its own review
+  and commit approval.

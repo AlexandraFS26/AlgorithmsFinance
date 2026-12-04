@@ -12,3 +12,9 @@ def normal_draws(m, seed):
         while u == 0.0:
             u = uniform()
         yield inverse_normal(u)
+
+
+def grid_draws(m):
+    inverse_normal = NormalDist().inv_cdf
+    for i in range(1, m + 1):
+        yield inverse_normal((i - 0.5) / m)

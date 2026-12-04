@@ -4,7 +4,7 @@ import statistics
 import unittest
 from unittest.mock import patch
 
-from data_generator import normal_draws
+from data_generator import grid_draws, normal_draws
 from pricing import black_scholes_call, price_call_mc, price_call_mc_sums
 
 
@@ -95,6 +95,16 @@ class PricingTests(unittest.TestCase):
             with self.subTest(pricer=pricer.__name__):
                 self.assertEqual(pricer(*PARAMS, iter(first)),
                                  pricer(*PARAMS, iter(second)))
+
+    def test_grid_midpoints(self):
+        self.assertEqual(list(grid_draws(1)), [0.0])
+        # Known normal quantiles at 1/8, 3/8, 5/8 and 7/8.
+        expected = (-1.150349380376008, -0.31863936396437514,
+                    0.31863936396437514, 1.150349380376008)
+        draws = list(grid_draws(4))
+        self.assertEqual(len(draws), 4)
+        for actual, reference in zip(draws, expected):
+            self.assertAlmostEqual(actual, reference, delta=1e-12)
 
     def test_normal_distribution(self):
         draws = list(normal_draws(100_000, 42))
