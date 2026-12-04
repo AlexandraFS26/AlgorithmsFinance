@@ -4,14 +4,14 @@ Standard library only (Python 3.11). S0 = K = 100, r = 4 %, σ = 20 %, T = 1; Bl
 
 ## How to run
 ```
-python3 -m unittest -v test_mc   # 8 tests, both pricers
+python3 -m unittest -v test_mc   # 11 tests, both pricers
 python3 bench.py                 # writes results.csv, prints medians, grid vs random, memory
 ```
 Tests were written first and failed before implementation.
 `mc.py`: `normal_draws`, `grid_draws`, `black_scholes_call`, `price_call_mc_sums` (version 1), `price_call_mc_welford` (version 2).
 
 ## What changed in version 2
-Version 1 keeps s and s2 and uses (s2 − s²/m)/(m−1), which can be slightly negative from rounding, so it is clamped at 0. Welford updates the mean and M = Σ(Y − Ȳ)² per draw, so there is no cancellation and no clamp. Same tests, same results (the benchmark asserts identical output), about 8–12 % slower (total and estimation).
+Version 1 keeps s and s2 and uses (s2 − s²/m)/(m−1), which can be slightly negative from rounding, so it is clamped at 0. Welford updates the mean and M = Σ(Y − Ȳ)² per draw, so there is no cancellation and no clamp. Same tests, same results (the benchmark asserts identical output), about 8–12 % slower (total and estimation). 30 equal draws: sums SE 1.3e-8 instead of 0, Welford exactly 0 (test added after revision).
 
 ## Grid questions (seed 42)
 | m | grid abs. error vs exact BS (9.925053717) | grid SE | random abs. error vs exact BS (9.925053717) | random SE |

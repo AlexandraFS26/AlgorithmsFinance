@@ -62,8 +62,28 @@ class TestMC(unittest.TestCase):
             hits = 0
             for seed in range(1, 201):
                 est, se = f(**P, draws=normal_draws(1000, seed))
-                hits += abs(est - BS) <= 1.96 * se
+                hits += abs(est - 9.9251) <= 1.96 * se
             self.assertTrue(184 <= hits <= 196, hits)
+
+
+class TestAddedAfterRevision(unittest.TestCase):
+    def test_cancellation_30_equal_draws(self):
+        # this case is why Welford replaced the sums
+        self.assertEqual(price_call_mc_welford(**P, draws=[0.0] * 30)[1], 0)
+        se = price_call_mc_sums(**P, draws=[0.0] * 30)[1]
+        self.assertTrue(0 < se < 1e-6, se)
+
+    def test_versions_agree(self):
+        z = list(normal_draws(10_000, 42))
+        for a, b in zip(price_call_mc_sums(**P, draws=z), price_call_mc_welford(**P, draws=z)):
+            self.assertAlmostEqual(a, b, delta=1e-9)
+
+    def test_grid_draws(self):
+        g = list(grid_draws(4))
+        self.assertEqual(len(g), 4)
+        self.assertEqual(g, sorted(g))
+        self.assertEqual(g[0], -g[-1])
+        self.assertAlmostEqual(sum(g), 0, delta=1e-12)
 
 
 if __name__ == "__main__":
