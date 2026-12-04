@@ -7,12 +7,13 @@ _inv = NormalDist().inv_cdf
 
 def normal_draws(m, seed):
     """m standard normals by inverse CDF of uniforms; u == 0 would give -inf, so redraw."""
-    rng = random.Random(seed)
+    rnd = random.Random(seed).random
+    inv = _inv
     for _ in range(m):
-        u = rng.random()
+        u = rnd()
         while u == 0:
-            u = rng.random()
-        yield _inv(u)
+            u = rnd()
+        yield inv(u)
 
 
 def grid_draws(m):
@@ -38,28 +39,33 @@ def _setup(S0, K, r, sigma, T):
 def price_call_mc_sums(S0, K, r, sigma, T, draws):
     """Running sums s = sum(X), s2 = sum(X^2) of discounted payoffs X; var = (s2 - s^2/m)/(m-1)."""
     drift, vol, disc = _setup(S0, K, r, sigma, T)
+    a, e = S0 * exp(drift), exp
     m = s = s2 = 0
     for z in draws:
-        x = disc * max(S0 * exp(drift + vol * z) - K, 0)
+        x = a * e(vol * z) - K
         m += 1
-        s += x
-        s2 += x * x
+        if x > 0:  # zero payoffs add nothing
+            s += x
+            s2 += x * x
     if m < 2:
         raise ValueError("need at least 2 draws")
     var = max((s2 - s * s / m) / (m - 1), 0)  # rounding can push it slightly below 0
-    return s / m, sqrt(var / m)
+    return disc * (s / m), disc * sqrt(var / m)  # discounting is linear, so it scales mean and SE
 
 
 def price_call_mc_welford(S0, K, r, sigma, T, draws):
     """Welford update of mean and M2 = sum (X - mean)^2; var = M2/(m-1), no cancellation."""
     drift, vol, disc = _setup(S0, K, r, sigma, T)
+    a, e = S0 * exp(drift), exp
     m = mean = M2 = 0
     for z in draws:
-        x = disc * max(S0 * exp(drift + vol * z) - K, 0)
+        x = a * e(vol * z) - K
+        if x < 0:
+            x = 0.0
         m += 1
         d = x - mean
         mean += d / m
         M2 += d * (x - mean)
     if m < 2:
         raise ValueError("need at least 2 draws")
-    return mean, sqrt(M2 / (m - 1) / m)
+    return disc * mean, disc * sqrt(M2 / (m - 1) / m)  # discounting is linear, so it scales mean and SE

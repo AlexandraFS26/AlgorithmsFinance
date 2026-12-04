@@ -11,7 +11,8 @@ Tests were written first and failed before implementation.
 `mc.py`: `normal_draws`, `grid_draws`, `black_scholes_call`, `price_call_mc_sums` (version 1), `price_call_mc_welford` (version 2).
 
 ## What changed in version 2
-Version 1 keeps s and s2 and uses (s2 − s²/m)/(m−1), which can be slightly negative from rounding, so it is clamped at 0. Welford updates the mean and M = Σ(Y − Ȳ)² per draw, so there is no cancellation and no clamp. Same tests, same results (the benchmark asserts identical output), about 8–12 % slower (total and estimation). 30 equal draws: sums SE 1.3e-8 instead of 0, Welford exactly 0 (test added after revision).
+Version 1 keeps s and s2 and uses (s2 − s²/m)/(m−1), which can be slightly negative from rounding, so it is clamped at 0. Welford updates the mean and M = Σ(Y − Ȳ)² per draw, so there is no cancellation and no clamp. Same tests, same results (the benchmark asserts identical output), about 19 % slower in total and 43 % in estimation (m = 1e6). 30 equal draws: sums SE 9.5e-9 instead of 0, Welford exactly 0 (test added after revision).
+Speed: payoff as a·exp(vol·z) − K, discount applied once, zero payoffs skipped in sums, locals bound; results equal to ~1e-13.
 
 ## Grid questions (seed 42)
 | m | grid abs. error vs exact BS (9.925053717) | grid SE | random abs. error vs exact BS (9.925053717) | random SE |
@@ -31,15 +32,16 @@ Version 1 keeps s and s2 and uses (s2 − s²/m)/(m−1), which can be slightly 
 ## Benchmark (median of 3, m = 1e6, seconds)
 | version | draws | estimate (list passed in) | total (generator) |
 |---|---|---|---|
-| sums | 0.093 | 0.125 | 0.214 |
-| welford | 0.091 | 0.140 | 0.230 |
-| grid | 0.083 | 0.115 | 0.193 |
+| sums | 0.088 | 0.064 | 0.147 |
+| welford | 0.088 | 0.091 | 0.176 |
+| grid | 0.083 | 0.057 | 0.136 |
 
-Time is ×10 per ×10 in m for every phase, so seconds per path are constant and the cost is Θ(m). Total ≈ draws + estimate. √m·SE settles at 14.40 (σ_Y ≈ 14.4). All repeats are in `results.csv`.
+Time is ≈×10 per ×10 in m for m ≥ 1e5, so seconds per path are constant and the cost is Θ(m). Total ≈ draws + estimate. √m·SE settles at 14.40 (σ_Y ≈ 14.4). All repeats are in `results.csv`.
 Memory at m = 1e6 (tracemalloc peak): generator ≈ 0 MB, list 32 MB, with identical results.
 
 ## AI record
 Claude Code (Sonnet 5.5) wrote the code, tests and this README; I reviewed it. Claude (chat) used for a draft and to transcribe the slide spec.
 - Accepted: the test-first order (tests run and seen failing with `ModuleNotFoundError` before `mc.py` existed), the two pricers, the benchmark script.
 - Corrected: Claude Code's first guess of the five trace draws was wrong and was corrected from the slides (Z = (0.5, −1, 1.5, 0, −0.5)); the signature `(S0, K, r, sigma, T, draws)` was fixed the same way. The first README answered the grid questions without seeing the slides and omitted the seed, coverage and 12-dimension questions; it was rewritten from the slides. The first CSV had no `grid` version.
+- Speed changes suggested by Claude (chat), partly seen in a public submission in the course repo.
 - Rejected: none recorded.
