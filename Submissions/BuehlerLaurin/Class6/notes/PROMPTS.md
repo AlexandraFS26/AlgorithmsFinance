@@ -11,3 +11,6 @@ Confirmed A5 (exact BS reference), A6 (peak_bytes column), A1 (layout); stop at 
 
 ## P-003 (continue) received 2026-12-04 16:47, based on 6f11f0c
 AI record attribution (K = 109 found by planning chat review, benchmark total by independent review agent, Laurin confirmed); README per-path line 0.5-1.2 us; normal_draws local binding (keep only if draws median at 1e6 lower than sums 0.316 / welford 0.343, else revert and note); Codex fertig: collect, commit check/ alone, run against solution commit, also unittest discover on check; 1-3 by 16:55, gap note if Codex missing by 17:00, final [submit] by 17:08; optional scratch timing of planning-chat speed claims after final push.
+
+## P-004 (fix) received 2026-12-04 17:00, based on dac6f72
+Shorter code (grid_draws generator expression, enumerate in both pricers) only if bit-identical and new median <= 1.03 x old for sums, welford, grid_draws (7 alternating rounds, m = 1e6); else revert to dac6f72 and report.
