@@ -69,6 +69,14 @@ class TestPricers(unittest.TestCase):
         self.assertAlmostEqual(e1, e2, delta=1e-9)
         self.assertAlmostEqual(s1, s2, delta=1e-9)
 
+    def test_welford_constant_payoffs_exactly_zero(self):
+        # Added with the revision. 100,000 equal payoffs: true variance is 0.
+        # Running sums give s2 - m*C^2 = -8.7e-7 here (hidden only by the clamp);
+        # Welford never subtracts two large sums, so M stays exactly 0.
+        est, se = price_call_mc_welford(*CASE, [0.0] * 100_000)
+        self.assertAlmostEqual(est, 1.9409, delta=1e-4)
+        self.assertEqual(se, 0.0)
+
     def test_coverage_of_95_percent_intervals(self):
         # 200 independent intervals, P(cover) ~ 0.95: count ~ Binomial(200, 0.95),
         # sd 3.1, so 184..196 is about +-2 sd around 190.

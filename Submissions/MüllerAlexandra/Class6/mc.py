@@ -59,5 +59,25 @@ def price_call_mc(S0, K, r, sigma, T, draws):
 
 
 def price_call_mc_welford(S0, K, r, sigma, T, draws):
-    """Version 2: Welford's update; no cancellation between two large sums."""
-    raise NotImplementedError
+    """Version 2: Welford's update of mean and sum of squared deviations M.
+
+    Same Theta(m) time and Theta(1) space, but no s2 - m*c^2 cancellation:
+    M only ever adds delta*(y - mean) >= 0, so the variance cannot go negative.
+    """
+    _check(S0, K, sigma, T)
+    disc = math.exp(-r * T)
+    a = S0 * math.exp((r - sigma * sigma / 2) * T)
+    b = sigma * math.sqrt(T)
+    exp = math.exp
+    k = 0
+    mean = M = 0.0
+    for z in draws:
+        st = a * exp(b * z)
+        y = disc * (st - K) if st > K else 0.0
+        k += 1
+        delta = y - mean
+        mean += delta / k
+        M += delta * (y - mean)
+    if k < 2:
+        raise ValueError("need at least 2 draws")
+    return mean, math.sqrt(M / (k - 1) / k)
