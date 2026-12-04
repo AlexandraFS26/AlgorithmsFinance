@@ -16,6 +16,13 @@ def normal_draws(m, seed):
         yield inv(u)
 
 
+def grid_draws(m):
+    """Yield Z_i = inv_cdf((i - 1/2)/m), i = 1..m: the midpoints of m equal-probability bins."""
+    inv = N.inv_cdf
+    for i in range(1, m + 1):
+        yield inv((i - 0.5) / m)
+
+
 def black_scholes_call(S0, K, r, sigma, T):
     vol = sigma * sqrt(T)
     d1 = (log(S0 / K) + (r + sigma * sigma / 2) * T) / vol
