@@ -2,6 +2,8 @@
 
 This submission prices a European call from synthetic normal draws using the required running-sums and Welford estimators. Runtime code uses only the Python standard library.
 
+Verified delivery commit: `d2e2905` on branch `Erten_Zeynep_Assignment2`.
+
 ## Run
 
 From this directory in PowerShell:

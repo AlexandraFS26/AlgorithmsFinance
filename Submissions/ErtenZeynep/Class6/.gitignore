@@ -3,6 +3,4 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .env
-10_data/generated/*
-!10_data/generated/.gitkeep
 
