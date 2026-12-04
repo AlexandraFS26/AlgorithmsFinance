@@ -45,11 +45,13 @@ class PricerTests:
 
     def test_seven_zero_draws(self):
         est, se = self.price(*CASE, [0.0] * 7)
-        self.assertAlmostEqual(est, 1.9409, delta=1e-4)
-        # True SE is 0. s2 - m*C^2 cancels two numbers near 26, so rounding (~1e-14) may leave
-        # a tiny residue (SE ~1e-8) but must never give a negative variance, NaN or an error.
+        exact = math.exp(-0.04) * (100.0 * math.exp(0.02) - 100.0)  # e^(-rT)(S0 e^((r-sigma^2/2)T) - K)
+        self.assertAlmostEqual(exact, 1.9409, delta=1e-4)
+        self.assertAlmostEqual(est, exact, delta=1e-12)
+        # True SE is 0. In the sums version s2 - m*C^2 rounds to about -4e-15 here; it must be
+        # clamped to 0, not give a tiny SE, a NaN or a math domain error.
         self.assertGreaterEqual(se, 0.0)
-        self.assertLessEqual(se, 1e-6)
+        self.assertLessEqual(se, 1e-12)
 
     def test_deep_out_of_the_money(self):
         self.assertEqual(self.price(100.0, 1e9, 0.04, 0.2, 1.0, FIVE), (0.0, 0.0))
