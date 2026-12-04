@@ -36,11 +36,11 @@ def _check_mu_vol(S0, K, r, sigma, T):
 def price_call_mc_sums(S0, K, r, sigma, T, draws):
     """One pass with running sums s, s2 of the undiscounted payoff; discount once at the end."""
     mu, vol = _check_mu_vol(S0, K, r, sigma, T)
-    zstar = (log(K) - mu) / vol  # S_T > K exactly when z > zstar: no exp for worthless paths
+    zstar = (log(K) - mu) / vol  # no exp for worthless paths; max() covers rounding just above zstar
     e = exp
     m, s, s2 = 0, 0.0, 0.0
     for z in draws:
-        y = e(mu + vol * z) - K if z > zstar else 0.0
+        y = max(e(mu + vol * z) - K, 0.0) if z > zstar else 0.0
         if y > 0:
             s += y
             s2 += y * y
@@ -61,7 +61,7 @@ def price_call_mc_welford(S0, K, r, sigma, T, draws):
     e = exp
     k, mean, M = 0, 0.0, 0.0
     for z in draws:
-        y = e(mu + vol * z) - K if z > zstar else 0.0
+        y = max(e(mu + vol * z) - K, 0.0) if z > zstar else 0.0
         k += 1
         d = y - mean
         mean += d / k

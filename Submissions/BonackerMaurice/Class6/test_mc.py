@@ -64,6 +64,12 @@ class PricerTests:
     def test_deep_out_of_the_money(self):
         self.assertEqual(self.price(100.0, 1e9, 0.04, 0.2, 1.0, FIVE), (0.0, 0.0))
 
+    def test_payoff_never_negative(self):
+        # z sits just above zstar = (ln K - mu)/vol after rounding, where exp(mu + vol*z) - K
+        # rounds below 0: the payoff must still be clamped at 0.
+        est, _ = self.price(100.0, 19.0, 0.04, 0.2, 1.0, [-8.403656034108254] * 2)
+        self.assertGreaterEqual(est, 0.0)
+
     def test_input_errors(self):
         bad = [
             (CASE, [0.5]),  # one draw

@@ -28,18 +28,24 @@ Why: s2 − m·Ĉ² subtracts two nearly equal numbers. With seven draws Z = 0 i
 
 | m | draws (s) | estimate sums (s) | estimate Welford (s) | total sums, ns/path | total Welford, ns/path | Ĉ | \|Ĉ − 9.9251\| | √m·SE |
 |---|---|---|---|---|---|---|---|---|
-| 10³ | 0.0002 | 0.0001 | 0.0001 | 264 | 274 | 10.6343 | 0.7092 | 15.49 |
-| 10⁴ | 0.0015 | 0.0011 | 0.0012 | 267 | 274 | 9.9094 | 0.0157 | 14.41 |
-| 10⁵ | 0.0168 | 0.0112 | 0.0126 | 278 | 294 | 9.9515 | 0.0264 | 14.44 |
-| 10⁶ | 0.1736 | 0.1263 | 0.1170 | 300 | 294 | 9.9144 | 0.0107 | 14.40 |
+| 10³ | 0.0001 | 0.0001 | 0.0001 | 256 | 279 | 10.6343 | 0.7092 | 15.49 |
+| 10⁴ | 0.0015 | 0.0014 | 0.0015 | 289 | 337 | 9.9094 | 0.0157 | 14.41 |
+| 10⁵ | 0.0150 | 0.0130 | 0.0147 | 298 | 333 | 9.9515 | 0.0264 | 14.44 |
+| 10⁶ | 0.2075 | 0.1276 | 0.1834 | 334 | 385 | 9.9144 | 0.0107 | 14.40 |
 
-Ĉ, the error and √m·SE are the same for both versions to the digits shown. The cost per path stays roughly constant, so the cost is Θ(m). √m·SE settles at σ_Y ≈ 14.4. Welford's estimation is now within −7 % to +12 % of the sums version. Its division per draw costs little once worthless paths skip the exp, and the measured gap is about the size of the run-to-run noise.
+Ĉ, the error and √m·SE are the same for both versions to the digits shown. The cost per path stays roughly constant, so the cost is Θ(m). √m·SE settles at σ_Y ≈ 14.4. Welford's estimation is 8–44 % slower than the sums version: it does a division and an update on every draw, including zero payoffs, which the sums version skips.
 Memory at m = 10⁶ (printed by `python bench.py`, not stored in results.csv, which has no column for bytes): peak traced bytes are 3,248 for streamed draws (generator) and 32,449,584 for stored draws (list).
 
-**Speed-ups (outputs unchanged):**
+**Speed-ups (all saved estimates and standard errors matched the previous run):**
 - `normal_draws` is now one C-level pipeline, `islice(map(inv_cdf, filter(None, iter(random, -1.0))), m)`, instead of a Python loop. `filter` drops u = 0 just like drawing again, and the draws are identical (checked at 10⁶, seed 42).
-- Both pricers precompute z* = (ln K − μ)/vol, because S_T > K exactly when z > z*. Paths at or below z* get payoff 0 without calling exp.
-- Compared with the previous results.csv (commit 4d58603), draws are 1.33–1.41× faster, estimation 1.04–1.33× faster for sums and 1.56–1.73× faster for Welford. All estimates and SEs are bit-identical.
+- Both pricers precompute z* = (ln K − μ)/vol, because S_T > K when z > z*. Paths at or below z* get payoff 0 without calling exp.
+  - On the exp branch, `max(…, 0.0)` still clamps the payoff. Rounding can put z just above z* while exp(μ + vol·z) − K comes out slightly negative: without the clamp, Welford returned −3.4e-15 for K = 19 and two draws z = −8.403656034108254. That case is now a regression test.
+- Compared with the results.csv of commit 4d58603:
+  - draws are 1.11–1.58× faster
+  - sums estimation is 0.94–1.19×, so no clear gain
+  - Welford estimation is 1.07–1.43× faster
+
+  Timings move between runs by up to about 20 %. For example, draws at 10⁶ took 0.1736 s in the previous run and 0.2075 s in this one with unchanged code, so read these ratios as rough.
 
 ## AI record
 Tool: Claude Code (Claude Opus 5.5), in two sessions: A wrote the spec and tests, B wrote `mc.py` and `bench.py`. A third, fresh session reviewed the code. The agents followed a local instruction file (not published).
