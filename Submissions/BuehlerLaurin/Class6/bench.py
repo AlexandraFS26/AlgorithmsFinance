@@ -31,10 +31,9 @@ for m in MS:
         for rep in (1, 2, 3):
             t_draws, z = timed(list, draws(version, m))
             t_est, (est, se) = timed(price, S0, K, r, sigma, T, z)
-            t_tot, (est_t, se_t) = timed(price, S0, K, r, sigma, T, draws(version, m))
             rows += [(version, m, seed, rep, "draws", t_draws, "", "", ""),
                      (version, m, seed, rep, "estimate", t_est, est, se, ""),
-                     (version, m, seed, rep, "total", t_tot, est_t, se_t, "")]
+                     (version, m, seed, rep, "total", t_draws + t_est, est, se, "")]
 
 # memory in a separate pass (tracemalloc slows execution): same draws streamed vs stored
 m = MS[-1]

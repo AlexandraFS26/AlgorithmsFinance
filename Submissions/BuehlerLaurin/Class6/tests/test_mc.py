@@ -1,4 +1,5 @@
 import math
+import random
 import unittest
 from statistics import NormalDist
 from unittest import mock
@@ -26,6 +27,12 @@ class PricerTests:
         self.assertAlmostEqual(est, expected, places=12)
         self.assertEqual(se, 0.0)
 
+    def test_strike_109_with_seven_zero_draws(self):
+        # Lab s.3 "K = 109": S_T = 100 e^0.02 = 102.02 < 109, so every payoff is 0.
+        est, se = self.price(100.0, 109.0, 0.04, 0.2, 1.0, [0.0] * 7)
+        self.assertEqual(est, 0.0)
+        self.assertEqual(se, 0.0)
+
     def test_huge_strike_gives_zero(self):
         est, se = self.price(100.0, 1e9, 0.04, 0.2, 1.0, mc.normal_draws(1000, 1))
         self.assertEqual(est, 0.0)
@@ -46,7 +53,7 @@ class PricerTests:
                     self.price(*args, z)
 
     def test_negative_rate_is_allowed(self):
-        est, se = self.price(100.0, 100.0, -0.01, 0.2, 1.0, [0.5, -1.0, 1.5])
+        est, _ = self.price(100.0, 100.0, -0.01, 0.2, 1.0, [0.5, -1.0, 1.5])
         self.assertGreater(est, 0.0)
 
     def test_any_iterable_single_pass(self):
@@ -117,7 +124,6 @@ class TestNormalDraws(unittest.TestCase):
         self.assertNotEqual(list(mc.normal_draws(500, 7)), list(mc.normal_draws(500, 8)))
 
     def test_inversion_of_seeded_uniforms(self):
-        import random
         rng = random.Random(5)
         expected = [NormalDist().inv_cdf(rng.random()) for _ in range(10)]
         self.assertEqual(list(mc.normal_draws(10, 5)), expected)

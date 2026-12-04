@@ -17,6 +17,7 @@ test_nonpositive_parameters_are_errors (tests.test_mc.TestSums.test_nonpositive_
 test_same_seed_same_result (tests.test_mc.TestSums.test_same_seed_same_result) ... ok
 test_seven_zero_draws (tests.test_mc.TestSums.test_seven_zero_draws) ... ok
 test_slide_trace_five_draws (tests.test_mc.TestSums.test_slide_trace_five_draws) ... ok
+test_strike_109_with_seven_zero_draws (tests.test_mc.TestSums.test_strike_109_with_seven_zero_draws) ... ok
 test_any_iterable_single_pass (tests.test_mc.TestWelford.test_any_iterable_single_pass) ... ok
 test_coverage_200_seeds (tests.test_mc.TestWelford.test_coverage_200_seeds) ... ok
 test_default_pricer_is_welford (tests.test_mc.TestWelford.test_default_pricer_is_welford) ... ok
@@ -27,8 +28,9 @@ test_nonpositive_parameters_are_errors (tests.test_mc.TestWelford.test_nonpositi
 test_same_seed_same_result (tests.test_mc.TestWelford.test_same_seed_same_result) ... ok
 test_seven_zero_draws (tests.test_mc.TestWelford.test_seven_zero_draws) ... ok
 test_slide_trace_five_draws (tests.test_mc.TestWelford.test_slide_trace_five_draws) ... ok
+test_strike_109_with_seven_zero_draws (tests.test_mc.TestWelford.test_strike_109_with_seven_zero_draws) ... ok
 
 ----------------------------------------------------------------------
-Ran 29 tests in 0.342s
+Ran 31 tests in 0.465s
 
 OK
