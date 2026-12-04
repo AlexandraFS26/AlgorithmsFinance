@@ -15,6 +15,12 @@ def normal_draws(m, seed):
         yield inv(u)
 
 
+def grid_draws(m):
+    inv = PHI.inv_cdf
+    for i in range(1, m + 1):
+        yield inv((i - 0.5) / m)
+
+
 def black_scholes_call(S0, K, r, sigma, T):
     d1 = (math.log(S0 / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))
     d2 = d1 - sigma * math.sqrt(T)

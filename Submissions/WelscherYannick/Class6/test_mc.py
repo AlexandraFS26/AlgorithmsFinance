@@ -108,6 +108,13 @@ class TestAddedAfterRevision(unittest.TestCase):
             with self.subTest(price.__name__):
                 self.assertEqual(price(*CASE, mc.normal_draws(100, 5)), price(*CASE, list(mc.normal_draws(100, 5))))
 
+    def test_grid_draws(self):
+        # Quartiles of N(0, 1) from the table: -0.6745 and 0.6745; the middle of an odd grid is 0.
+        lo, hi = mc.grid_draws(2)
+        self.assertAlmostEqual(lo, -0.6745, delta=1e-4)
+        self.assertAlmostEqual(hi, 0.6745, delta=1e-4)
+        self.assertEqual(list(mc.grid_draws(5))[2], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
