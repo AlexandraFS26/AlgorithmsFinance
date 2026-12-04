@@ -41,28 +41,32 @@ def _check(S0, K, sigma, T):
 
 
 def price_call_mc(S0, K, r, sigma, T, draws):
-    """Version 1: running sums s and s2 of the discounted payoffs Y.
+    """Version 1: running sums s and s2 of the undiscounted payoffs.
 
     Returns (estimate, standard_error); Theta(m) time, Theta(1) extra space.
+    S_T > K exactly when Z > z_star, so draws at or below z_star (payoff 0) skip exp;
+    discounting is a constant factor, applied once at the end.
     """
     _check(S0, K, sigma, T)
-    disc = math.exp(-r * T)
     a = S0 * math.exp((r - sigma * sigma / 2) * T)   # S_T = a * exp(b * Z)
     b = sigma * math.sqrt(T)
+    z_star = math.log(K / a) / b
     exp = math.exp
     m = 0
     s = s2 = 0.0
     for z in draws:
-        st = a * exp(b * z)
-        y = disc * (st - K) if st > K else 0.0
         m += 1
-        s += y
-        s2 += y * y
+        if z > z_star:
+            p = a * exp(b * z) - K
+            if p > 0.0:          # guards against rounding right at z_star
+                s += p
+                s2 += p * p
     if m < 2:
         raise ValueError("need at least 2 draws")
     c = s / m
     var = max(s2 - m * c * c, 0.0) / (m - 1)   # rounding can push s2 - m*c^2 below 0
-    return c, math.sqrt(var / m)
+    disc = math.exp(-r * T)
+    return disc * c, disc * math.sqrt(var / m)
 
 
 def price_call_mc_welford(S0, K, r, sigma, T, draws):
@@ -70,21 +74,26 @@ def price_call_mc_welford(S0, K, r, sigma, T, draws):
 
     Same Theta(m) time and Theta(1) space, but no s2 - m*c^2 cancellation:
     M only ever adds delta*(y - mean) >= 0, so the variance cannot go negative.
+    Same exp skip and final discounting as version 1.
     """
     _check(S0, K, sigma, T)
-    disc = math.exp(-r * T)
     a = S0 * math.exp((r - sigma * sigma / 2) * T)
     b = sigma * math.sqrt(T)
+    z_star = math.log(K / a) / b
     exp = math.exp
     k = 0
     mean = M = 0.0
     for z in draws:
-        st = a * exp(b * z)
-        y = disc * (st - K) if st > K else 0.0
         k += 1
+        y = 0.0
+        if z > z_star:
+            p = a * exp(b * z) - K
+            if p > 0.0:
+                y = p
         delta = y - mean
         mean += delta / k
         M += delta * (y - mean)
     if k < 2:
         raise ValueError("need at least 2 draws")
-    return mean, math.sqrt(M / (k - 1) / k)
+    disc = math.exp(-r * T)
+    return disc * mean, disc * math.sqrt(M / (k - 1) / k)

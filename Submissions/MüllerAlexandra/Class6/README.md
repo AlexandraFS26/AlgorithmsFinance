@@ -33,21 +33,22 @@ Seven draws Z = 0: every Y = e^(−0.04)(100·e^0.02 − 100) = 1.9409, so Ĉ = 
 difference should be 0 but rounding gives −3.6e-15 for seven draws and −8.7e-7 for 100,000
 draws, so the variance is clamped at 0. `price_call_mc_welford` updates the mean and
 M = Σ(Y − Ȳ)² and never subtracts two large sums; M stays exactly 0 for equal payoffs (new
-test). All earlier tests are unchanged and pass for both versions. Cost: Welford adds a
-division per draw and was slower here (estimate at m = 10⁶: 0.25 s vs 0.20 s, median of 3).
+test). All earlier tests are unchanged and pass for both versions. Cost: Welford is slower
+(estimate at m = 10⁶: 0.208 s vs 0.108 s, median of 3): it adds a division per draw and must
+update its state for every draw, also those with payoff 0.
 
 ## Benchmark (my laptop, seed 42, median of 3 repeats after a warm-up)
 
 | version | m | generate s | estimate s | total s | estimate ns/path |
 |---|---|---|---|---|---|
-| sums | 1,000 | 0.0002 | 0.0001 | 0.0003 | 134 |
-| sums | 10,000 | 0.0020 | 0.0019 | 0.0040 | 191 |
-| sums | 100,000 | 0.0351 | 0.0267 | 0.0382 | 267 |
-| sums | 1,000,000 | 0.2493 | 0.2048 | 0.4252 | 205 |
-| welford | 1,000 | 0.0002 | 0.0002 | 0.0004 | 174 |
-| welford | 10,000 | 0.0022 | 0.0028 | 0.0059 | 281 |
-| welford | 100,000 | 0.0221 | 0.0311 | 0.0421 | 311 |
-| welford | 1,000,000 | 0.3997 | 0.2473 | 0.6377 | 247 |
+| sums | 1,000 | 0.0002 | 0.0001 | 0.0003 | 95 |
+| sums | 10,000 | 0.0016 | 0.0009 | 0.0036 | 86 |
+| sums | 100,000 | 0.0272 | 0.0123 | 0.0385 | 123 |
+| sums | 1,000,000 | 0.2663 | 0.1081 | 0.2606 | 108 |
+| welford | 1,000 | 0.0002 | 0.0002 | 0.0003 | 188 |
+| welford | 10,000 | 0.0030 | 0.0024 | 0.0050 | 243 |
+| welford | 100,000 | 0.0195 | 0.0226 | 0.0603 | 226 |
+| welford | 1,000,000 | 0.2479 | 0.2080 | 0.4406 | 208 |
 
 Accuracy of the benchmark runs (seed 42, same draws for both versions):
 
@@ -62,7 +63,8 @@ Accuracy of the benchmark runs (seed 42, same draws for both versions):
 | welford | 100,000 | 9.9515 | 0.0457 | 0.0264 | 14.44 |
 | welford | 1,000,000 | 9.9144 | 0.0144 | 0.0107 | 14.40 |
 
-Estimation time per path stays roughly constant (134–311 ns over m = 10³…10⁶), consistent
+Estimation time per path stays roughly constant (86–123 ns for sums, 188–243 ns for Welford,
+over m = 10³…10⁶), consistent
 with Θ(m); generation takes about as long as estimation. √m × standard error settles at
 14.4 (14.40 at m = 10⁶). Memory at m = 10⁶ (tracemalloc peak): 2.8 KB when draws are
 streamed from the generator, 32.5 MB when stored as a list first.
@@ -97,20 +99,21 @@ rounded 9.9251 they flatten at about 5e-5.
   have discrepancy O((log m)^d / m) (Koksma–Hlawka), which for d = 12 is a weak bound, so the gain
   has to be measured, as in the class's Asian-option example.
 
-## Possible improvement (not applied)
+## Speed-up (after the revision, tests unchanged)
 
-Measured after submission was prepared, not in the submitted code: skipping `exp` for draws with
-Z ≤ z* = ln(K/a)/b (payoff 0, about 46% of draws here) and discounting once at the end made the
-sums pricer about 1.5× faster on 10⁶ draws (0.221 s → 0.151 s, Python 3.10 on another machine),
-with the same estimate and standard error to 13 digits. Draw generation, fixed by the task to
-`NormalDist().inv_cdf`, would still take as long as before.
+S_T > K exactly when Z > z* = ln(K/a)/b, so draws with Z ≤ z* (payoff 0, about 46% here) skip
+`exp`; the sums version skips them completely. Discounting is a constant factor and is applied once
+at the end. Estimates and standard errors are unchanged up to about 1e-13; all 16 tests pass.
+On my laptop, estimation at m = 10⁶ went from 0.205 s to 0.108 s (sums) and from 0.247 s to
+0.208 s (Welford), median of 3. The results before the speed-up are in commit 89b2207.
+Draw generation, fixed by the task to `NormalDist().inv_cdf`, is unchanged.
 
 ## AI record
 
 Code and README drafted with Claude (Anthropic) at my direction; I ran every test and the
 benchmark on my machine and checked the hand values (trace 10.0849 / 6.9217, seven draws 1.9409).
 Accepted: unittest instead of pytest (standard library only), clamping s2 − m·Ĉ² at 0, Welford as
-on the slide, the extra constant-payoff test. Corrected during the lab: the test-log command
+on the slide, the extra constant-payoff test, and the z* speed-up (measured before and after). Corrected during the lab: the test-log command
 (PowerShell turned the test output into errors and wrote an empty file; replaced by `cmd /c`).
 
 Unfinished: nothing.
