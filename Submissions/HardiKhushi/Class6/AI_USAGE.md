@@ -74,3 +74,17 @@
   is faster. Optional memory tracing was omitted to avoid extra code.
 - The user approved the Step 5 local checkpoint commit on 4 December 2026.
   No upload is included or authorized.
+
+## Step 6 assistance
+
+- Reviewed code and raw results against the lab requirements. All 14 tests
+  passed on the clean submission branch; no algorithm or test changes were
+  needed and no measurements were regenerated.
+- Corrected an earlier branch-base oversight: a PR would have included 97
+  inherited Assignment1/audit paths. With explicit user approval, preserved
+  the old branch and replayed the five approved Class6 commits onto freshly
+  fetched course main. The code/results stayed identical; commit IDs changed.
+- Added a short submission README with run commands, grid answers and links
+  to the existing AI and progress records. No extra program files were added.
+- The user authorized the replay and approved the final Step 6 documentation
+  checkpoint on 4 December 2026. Publication requires separate approval.

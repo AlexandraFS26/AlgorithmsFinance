@@ -2,7 +2,9 @@
 
 ## Working scope
 
-- Work only in `Submissions/HardiKhushi/Class6/`, on `class6/hardi-khushi`.
+- Work only in `Submissions/HardiKhushi/Class6/`, on the clean submission
+  branch `class6/submission-hardi-khushi`. The original development branch
+  `class6/hardi-khushi` is preserved; see Step 6 for the replayed commit IDs.
 - Explain each step, implement and check it, then wait for the user's yes
   before committing that step. No push is authorized.
 - The separate working copy preserves the original Assignment1 merge.
@@ -271,3 +273,55 @@
   No upload is authorized.
 - Next: perform the final submission review and record the commit
   identifier. Publication needs separate authorization.
+
+## Step 6: final submission review (4 December 2026)
+
+- The user authorized final review. Found a submission-scope issue: the
+  original Class6 branch was based on earlier Assignment1 work, so a PR
+  against course main would include 97 unrelated paths in addition to
+  Class6. Comparing only to the development branch's starting commit had
+  missed this inherited scope; no unrelated files were edited for Class6.
+- The user explicitly approved preserving the original branch and replaying
+  the five approved Class6 commits on a clean course base. Fetched public
+  origin/main, which is 7b29cc693ab09698ad04584219d84b00f063fce6, and created
+  `class6/submission-hardi-khushi` in the same separate working copy.
+- The old branch remains at b2bd68a. Replayed all five commits with their
+  original IDs recorded in the new commit messages. No approved code or
+  result content changed during the replay.
+
+| Step | Original commit | Clean-branch commit |
+| --- | --- | --- |
+| 1: tests first | 066b4b0 | af5402f |
+| 2: original sums pricer | 9db39bd | e04fd2b |
+| 3: Welford revision | 1fee1ac | 261e3f0 |
+| 4: grid comparison | 5163434 | 8635e65 |
+| 5: timing and accuracy | b2bd68a | ef872a4 |
+
+- Reviewed implementation/results checkpoint:
+  `ef872a442072a6dc26b3a81267086fc93836e97a`.
+- Rechecked the assignment: both generators, both pricers, Black-Scholes,
+  tests, all required sample sizes, seed 42, shared pre-generated lists,
+  warm-ups, three repeats, phase costs, medians, grid answers and AI record
+  are present. Only Python's standard library is used; no placeholders or
+  extra algorithm options remain. Optional memory tracing was not performed.
+- Ran `python3 -B -m unittest -v` on the clean branch: all 14 tests passed.
+  Audited all 82 saved rows for finite values, required cases/repeats,
+  consistent totals and derived errors, common generation costs and matching
+  provenance hashes. Did not rerun or overwrite the recorded measurements.
+- Confirmed the replayed Class6 tree exactly matches the approved original
+  branch and that the prospective PR initially contained only its seven
+  Class6 files, with no inherited Assignment1 or audit changes.
+- Added one short README to supply the required run instructions, grid
+  answers and AI-record link in one place. Final-review edits are limited
+  to that README and the existing progress/AI records; code, tests, benchmark
+  and raw results remain unchanged.
+- Final verification passed: syntax, whitespace, standard-library imports,
+  no remaining placeholders, preserved code/tests/results, exact editor
+  synchronization, and a final prospective PR scope of eight files entirely
+  within Class6. Only README plus the two existing records are modified or
+  new for Step 6; nothing is staged. The original Git index, branch head and
+  merge files remain byte-for-byte unchanged. The user approved the final
+  Step 6 documentation checkpoint on 4 December 2026. Upload remains
+  outside this approval.
+- Next: record the final local checkpoint identifier and obtain separate
+  approval for publishing the branch and PR.
