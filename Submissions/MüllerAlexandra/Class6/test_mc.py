@@ -1,4 +1,4 @@
-"""Tests written before the pricer. Expected values found by hand (see README).
+"""Tests written before the pricer. Expected values found by hand (README, Hand trace).
 
 Run: python -m unittest -v test_mc
 """
