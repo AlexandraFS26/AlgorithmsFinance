@@ -1,7 +1,7 @@
 """Class 6 lab: Monte Carlo price of a European call. Standard library only."""
 import random
 from itertools import islice
-from math import exp, inf, log, sqrt, sumprod
+from math import exp, fma, log, sqrt, sumprod
 from statistics import NormalDist
 
 INV, CDF = NormalDist().inv_cdf, NormalDist().cdf
@@ -24,7 +24,7 @@ def black_scholes_call(S0, K, r, sigma, T):
 
 def _setup(S0, K, r, sigma, T):
     """S_T = a * exp(b * Z); d is the discount factor. The comparison also rejects NaN."""
-    if not (0 < S0 < inf and 0 < K < inf and 0 < sigma < inf and 0 < T < inf):
+    if not (S0 > 0 and K > 0 and sigma > 0 and T > 0):
         raise ValueError("S0, K, sigma and T must be positive")
     return S0 * exp((r - sigma * sigma / 2) * T), sigma * sqrt(T), exp(-r * T)
 
@@ -60,11 +60,11 @@ def price_call_mc(S0, K, r, sigma, T, draws):
             w = [exp(b * z) - p for z in block if not z <= zs]
             n = len(w)
             s = sum(w)
-            g = a * (p + s / n) - K - mean                      # block mean minus running mean
+            g = fma(a, p, -K) + a * s / n - mean                # block mean minus running mean; a*p - K exact
             M += a * a * (sumprod(w, w) - s * s / n) + k * n / (k + n) * g * g
             k += n
             mean += g * n / k
     if m < 2:
         raise ValueError("need at least two draws")
     M += k * (m - k) / m * mean * mean                          # merge the m - k zero payoffs
-    return d * mean * k / m, d * sqrt(M / (m - 1) / m)
+    return d * max(mean, 0.0) * k / m, d * sqrt(M / (m - 1) / m)   # rounding at break-even

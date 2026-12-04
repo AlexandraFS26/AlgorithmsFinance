@@ -19,6 +19,7 @@ class Untouchable:
 class Pricers(unittest.TestCase):
     def test_black_scholes(self):
         self.assertAlmostEqual(mc.black_scholes_call(*P), 9.9251, delta=1e-4)
+        self.assertAlmostEqual(mc.black_scholes_call(42, 40, 0.1, 0.2, 0.5), 4.76, delta=5e-3)   # Hull, ch. 15
 
     def test_shared(self):
         for f in BOTH:
@@ -31,6 +32,8 @@ class Pricers(unittest.TestCase):
                     self.assertAlmostEqual(est, 1.9409, delta=1e-4)
                     self.assertEqual(se, 0.0)
                 self.assertEqual(f(100, 1e9, 0.04, 0.2, 1, mc.normal_draws(1000, 1)), (0.0, 0.0))
+                at_break_even = [0.14507049156950458] * 5            # one ulp above the break-even draw
+                self.assertGreaterEqual(f(100, 105, 0.03, 0.25, 2, at_break_even)[0], 0.0)
                 z = list(mc.normal_draws(500, 3))
                 self.assertEqual(f(*P, z), f(*P, iter(z)))           # generator or list
                 self.assertEqual(f(*P, mc.normal_draws(500, 3)), f(*P, z))        # same seed
@@ -50,6 +53,7 @@ class Pricers(unittest.TestCase):
                         self.assertRaises(ValueError, f, *args, [0.1, 0.2])
                 self.assertRaises(ValueError, f, 100, 100, 0.04, 0, 1, Untouchable())
                 self.assertTrue(all(math.isnan(x) for x in f(*P, [0.1, NAN, 0.3])))   # not a zero payoff
+                self.assertTrue(math.isnan(f(100, 1e9, 0.04, 0.2, 1, [0.1, NAN])[0]))  # nor when nothing pays
                 self.assertEqual(f(100, 100, 0, 40, 1, [0.1, 0.2]), (0.0, 0.0))       # a underflows to 0
 
     def test_oracle(self):
@@ -112,6 +116,10 @@ class Draws(unittest.TestCase):
         self.assertAlmostEqual(statistics.fmean(z), 0, delta=0.013)
         self.assertAlmostEqual(statistics.variance(z), 1, delta=0.018)
         self.assertAlmostEqual(sum(x < 1.96 for x in z) / len(z), 0.975, delta=0.002)
+
+    def test_sequence(self):
+        rnd = random.Random(42)
+        self.assertEqual(list(mc.normal_draws(50, 42)), [statistics.NormalDist().inv_cdf(rnd.random()) for _ in range(50)])
 
     def test_redraw_on_zero(self):
         with mock.patch("random.Random") as fake:

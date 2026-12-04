@@ -36,7 +36,9 @@ compare = []
 for m in (10, 10**2, 10**3, 10**4, 10**5):                  # grid against random, same pricer
     t, grid = timed(mc.price_call_mc, *P, mc.grid_draws(m))
     rows.append(("grid", m, "", 1, "total", t, *grid))
-    compare.append((m, grid, mc.price_call_mc(*P, mc.normal_draws(m, 42))))
+    t, rand = timed(mc.price_call_mc, *P, mc.normal_draws(m, 42))
+    rows.append(("welford", m, 42, 1, "streamed", t, *rand))
+    compare.append((m, grid, rand))
 
 with open("results.csv", "w", newline="") as handle:        # after all timing
     writer = csv.writer(handle)
