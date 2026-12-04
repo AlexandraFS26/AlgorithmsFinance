@@ -1,0 +1,19 @@
+test_R1_inversion_length_and_seed (test_independent.IndependentTests.test_R1_inversion_length_and_seed) ... ok
+test_R1_zero_uniform_is_redrawn (test_independent.IndependentTests.test_R1_zero_uniform_is_redrawn) ... ok
+test_R2_invalid_counts_and_parameters (test_independent.IndependentTests.test_R2_invalid_counts_and_parameters) ... ok
+test_R2_iterables_oracle_and_rates (test_independent.IndependentTests.test_R2_iterables_oracle_and_rates) ... ok
+test_R3_black_scholes (test_independent.IndependentTests.test_R3_black_scholes) ... ok
+test_R4_coverage (test_independent.IndependentTests.test_R4_coverage) ... ok
+test_R4_extra_strike_one_billion (test_independent.IndependentTests.test_R4_extra_strike_one_billion) ... ok
+test_R4_normal_statistics (test_independent.IndependentTests.test_R4_normal_statistics) ... ok
+test_R4_same_seed_same_price (test_independent.IndependentTests.test_R4_same_seed_same_price) ... ok
+test_R4_seven_zero_draws (test_independent.IndependentTests.test_R4_seven_zero_draws) ... ok
+test_R4_strike_109_seven_zero_draws (test_independent.IndependentTests.test_R4_strike_109_seven_zero_draws) ... ok
+test_R4_worked_example (test_independent.IndependentTests.test_R4_worked_example) ... ok
+test_R5_default_alias (test_independent.IndependentTests.test_R5_default_alias) ... ok
+test_R6_grid_values (test_independent.IndependentTests.test_R6_grid_values) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.454s
+
+OK

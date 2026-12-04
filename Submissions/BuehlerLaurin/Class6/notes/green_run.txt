@@ -31,6 +31,6 @@ test_slide_trace_five_draws (tests.test_mc.TestWelford.test_slide_trace_five_dra
 test_strike_109_with_seven_zero_draws (tests.test_mc.TestWelford.test_strike_109_with_seven_zero_draws) ... ok
 
 ----------------------------------------------------------------------
-Ran 31 tests in 0.465s
+Ran 31 tests in 0.315s
 
 OK
