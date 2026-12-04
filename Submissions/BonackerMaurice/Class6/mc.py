@@ -1,4 +1,5 @@
 """Monte Carlo price of a European call on synthetic draws (Class 6 lab), standard library only."""
+from itertools import islice
 from math import exp, log, sqrt
 from random import Random
 from statistics import NormalDist
@@ -7,13 +8,9 @@ N = NormalDist()
 
 
 def normal_draws(m, seed):
-    """Yield m standard normal draws by inversion; u = 0 is redrawn because inv_cdf(0) is undefined."""
-    rand, inv = Random(seed).random, N.inv_cdf
-    for _ in range(m):
-        u = rand()
-        while u == 0.0:
-            u = rand()
-        yield inv(u)
+    """m standard normal draws by inversion. random() never returns -1.0, so the stream is endless;
+    filter drops u = 0, where inv_cdf is undefined (the same as drawing again)."""
+    return islice(map(N.inv_cdf, filter(None, iter(Random(seed).random, -1.0))), m)
 
 
 def grid_draws(m):
@@ -39,10 +36,11 @@ def _check_mu_vol(S0, K, r, sigma, T):
 def price_call_mc_sums(S0, K, r, sigma, T, draws):
     """One pass with running sums s, s2 of the undiscounted payoff; discount once at the end."""
     mu, vol = _check_mu_vol(S0, K, r, sigma, T)
+    zstar = (log(K) - mu) / vol  # S_T > K exactly when z > zstar: no exp for worthless paths
     e = exp
     m, s, s2 = 0, 0.0, 0.0
     for z in draws:
-        y = e(mu + vol * z) - K
+        y = e(mu + vol * z) - K if z > zstar else 0.0
         if y > 0:
             s += y
             s2 += y * y
@@ -59,12 +57,11 @@ def price_call_mc_sums(S0, K, r, sigma, T, draws):
 def price_call_mc_welford(S0, K, r, sigma, T, draws):
     """Welford's update of mean and M = sum of squared deviations; no cancellation, so M >= 0."""
     mu, vol = _check_mu_vol(S0, K, r, sigma, T)
+    zstar = (log(K) - mu) / vol
     e = exp
     k, mean, M = 0, 0.0, 0.0
     for z in draws:
-        y = e(mu + vol * z) - K
-        if y < 0:
-            y = 0.0
+        y = e(mu + vol * z) - K if z > zstar else 0.0
         k += 1
         d = y - mean
         mean += d / k

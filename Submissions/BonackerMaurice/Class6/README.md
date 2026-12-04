@@ -28,13 +28,18 @@ Why: s2 − m·Ĉ² subtracts two nearly equal numbers. With seven draws Z = 0 i
 
 | m | draws (s) | estimate sums (s) | estimate Welford (s) | total sums, ns/path | total Welford, ns/path | Ĉ | \|Ĉ − 9.9251\| | √m·SE |
 |---|---|---|---|---|---|---|---|---|
-| 10³ | 0.0002 | 0.0001 | 0.0002 | 365 | 421 | 10.6343 | 0.7092 | 15.49 |
-| 10⁴ | 0.0022 | 0.0013 | 0.0019 | 347 | 416 | 9.9094 | 0.0157 | 14.41 |
-| 10⁵ | 0.0228 | 0.0131 | 0.0197 | 359 | 424 | 9.9515 | 0.0264 | 14.44 |
-| 10⁶ | 0.2308 | 0.1316 | 0.1953 | 362 | 426 | 9.9144 | 0.0107 | 14.40 |
+| 10³ | 0.0002 | 0.0001 | 0.0001 | 264 | 274 | 10.6343 | 0.7092 | 15.49 |
+| 10⁴ | 0.0015 | 0.0011 | 0.0012 | 267 | 274 | 9.9094 | 0.0157 | 14.41 |
+| 10⁵ | 0.0168 | 0.0112 | 0.0126 | 278 | 294 | 9.9515 | 0.0264 | 14.44 |
+| 10⁶ | 0.1736 | 0.1263 | 0.1170 | 300 | 294 | 9.9144 | 0.0107 | 14.40 |
 
-Ĉ, the error and √m·SE are the same for both versions to the digits shown. The cost per path stays roughly constant, so the cost is Θ(m). √m·SE settles at σ_Y ≈ 14.4. Welford's estimation is 43–50 % slower than the sums version: it does one division per draw and updates on every draw, including zero payoffs.
-Memory at m = 10⁶ (printed by `python bench.py`, not stored in results.csv, which has no column for bytes): peak traced bytes are 3,336 for streamed draws (generator) and 32,449,680 for stored draws (list).
+Ĉ, the error and √m·SE are the same for both versions to the digits shown. The cost per path stays roughly constant, so the cost is Θ(m). √m·SE settles at σ_Y ≈ 14.4. Welford's estimation is now within −7 % to +12 % of the sums version. Its division per draw costs little once worthless paths skip the exp, and the measured gap is about the size of the run-to-run noise.
+Memory at m = 10⁶ (printed by `python bench.py`, not stored in results.csv, which has no column for bytes): peak traced bytes are 3,248 for streamed draws (generator) and 32,449,584 for stored draws (list).
+
+**Speed-ups (outputs unchanged):**
+- `normal_draws` is now one C-level pipeline, `islice(map(inv_cdf, filter(None, iter(random, -1.0))), m)`, instead of a Python loop. `filter` drops u = 0 just like drawing again, and the draws are identical (checked at 10⁶, seed 42).
+- Both pricers precompute z* = (ln K − μ)/vol, because S_T > K exactly when z > z*. Paths at or below z* get payoff 0 without calling exp.
+- Compared with the previous results.csv (commit 4d58603), draws are 1.33–1.41× faster, estimation 1.04–1.33× faster for sums and 1.56–1.73× faster for Welford. All estimates and SEs are bit-identical.
 
 ## AI record
 Tool: Claude Code (Claude Opus 5.5), in two sessions: A wrote the spec and tests, B wrote `mc.py` and `bench.py`. A third, fresh session reviewed the code. The agents followed a local instruction file (not published).
