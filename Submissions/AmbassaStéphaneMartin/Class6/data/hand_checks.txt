@@ -1,0 +1,72 @@
+Class 6 independent checks
+
+Reference: AlgorithmsFinance_Slides6-Lab.pdf, printed slides 2-3;
+AlgorithmsFinance_Slides6.pdf, printed slides 13-16.
+
+Parameters: S0=100, K=100, r=0.04, sigma=0.20, T=1.
+Thus a=(r-sigma^2/2)T=0.02 and v=sigma*sqrt(T)=0.20.
+For each fixed draw z:
+  ST = 100*exp(0.02+0.20*z)
+  Y  = exp(-0.04)*max(ST-100, 0)
+
+The slide trace, with intermediate prices rounded for reading:
+  z       ST       payoff at maturity
+   0.5    112.75   12.75
+  -1.0     83.53    0
+   1.5    137.71   37.71
+   0.0    102.02    2.02
+  -0.5     92.31    0
+
+Mean = sum(Y)/5 = 10.0849.
+Standard error = sqrt(sum((Y-mean)^2)/(5*4)) = 6.9217.
+Use unrounded intermediate values to reproduce these answers to 0.0001.
+These expected answers come from the lab, not from our pricing code.
+
+Seven zero draws all give ST=100*exp(0.02).
+Each discounted payoff is exp(-0.04)*(100*exp(0.02)-100)=1.9409.
+Since every payoff is identical, the sample variance and standard error are zero.
+For the same zero draws and K=109, ST is below K: price and standard error are zero.
+
+Black-Scholes: d1=0.30, d2=0.10;
+C=100*Phi(0.30)-100*exp(-0.04)*Phi(0.10)=9.9251.
+
+Run from Class6: python -B -m unittest discover -v
+Current stage: both pricer versions, Black-Scholes, and midpoint grid are implemented.
+AI assistance: drafted these tests and the independent seeded draw generator
+from the supplied lab; expected answers and coverage bounds retain the lab values.
+Accepted: precompute drift, volatility and discount outside the simulation loop;
+stream the supplied draws and guard against negative variance from rounding.
+Revision: price_call_mc retains the original two-sum baseline unchanged in behavior.
+price_call_mc_welford updates the mean and squared deviations incrementally,
+avoiding the subtraction of nearly equal large sums. Both stream draws in O(m)
+time and O(1) extra space. The original test files and expected answers are unchanged;
+test_revision.py applies those same pricing tests to Welford.
+
+Grid comparison: python -B compare_errors.py
+grid_draws(m) yields Phi^-1((i-0.5)/m), i=1,...,m. Midpoints avoid 0 and 1.
+data/grid_comparison.csv compares the same Welford pricer on random draws (seed 42)
+and the deterministic grid, at m=10,100,1000,10000,100000. It records errors against
+both the rounded lab reference 9.9251 and the full-precision Black-Scholes price.
+A grid has no seed; the seed column is blank for it. Its reported standard error
+is not a Monte Carlo uncertainty estimate, because the points are deterministic.
+Repeating a grid-based coverage check gives identical intervals: 0 or 200 hits,
+not an independent estimate of 95% coverage. In 12 dimensions a Cartesian grid
+with 10 values per dimension needs 10^12 points, which limits this approach.
+AI assistance accepted: Welford revision, reuse of unchanged tests, midpoint grid,
+and the small reproducible error-comparison script. No speedup is assumed.
+
+Local benchmark: python -B benchmark.py
+data/benchmark_raw.csv preserves one warm-up (repeat 0) and three measured repeats
+for sums, Welford, and grid at m=1000,10000,100000,1000000. Rename the previous CSV
+before rerunning; the script refuses to overwrite measurements.
+The random versions regenerate identical seed-42 values. Grid uses Welford with
+midpoint draws and no seed. Generation timing includes materializing the list;
+estimation timing uses that pre-generated list. Total independently times a fresh
+list plus pricing. List cleanup, tests, printing, and file writing are excluded.
+Each size/version/phase has its own median of repeats 1-3; total medians need not
+equal the sum of phase medians. Generation rows have blank accuracy fields.
+Accuracy rows include the estimate, reported standard error, both reference errors,
+sqrt(m)*standard_error, and seconds per draw. Grid error-bar interpretation remains
+invalid as described above. Warm-up rows never enter the printed medians.
+Measured environment: Python 3.14.5, Windows 11; timings are machine/load dependent.
+AI assistance accepted: minimal phase-separated benchmark and raw-CSV verification.
