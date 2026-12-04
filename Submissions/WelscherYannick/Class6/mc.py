@@ -47,4 +47,18 @@ def price_call_mc_sums(S0, K, r, sigma, T, draws):
 
 
 def price_call_mc(S0, K, r, sigma, T, draws):
-    raise NotImplementedError
+    """Revised version: Welford's update instead of the two sums."""
+    a, vol, disc = _setup(S0, K, r, sigma, T)
+    exp = math.exp
+    k = 0
+    mean = M = 0.0
+    for k, z in enumerate(draws, 1):
+        y = a * exp(vol * z) - K
+        if y < 0.0:
+            y = 0.0
+        delta = y - mean
+        mean += delta / k
+        M += delta * (y - mean)
+    if k < 2:
+        raise ValueError("need at least two draws")
+    return disc * mean, disc * math.sqrt(M / (k - 1) / k)

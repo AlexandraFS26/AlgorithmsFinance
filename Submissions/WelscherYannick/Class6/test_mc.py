@@ -91,5 +91,23 @@ class TestNormalDraws(unittest.TestCase):
             self.assertEqual(list(mc.normal_draws(1, 3)), [0.0])
 
 
+class TestAddedAfterRevision(unittest.TestCase):
+    def test_many_equal_draws_welford(self):
+        # Equal draws have variance 0. The sums version reports about 1e-8 here
+        # (positive rounding residue of s2 - m C^2, so the guard cannot catch it).
+        self.assertEqual(mc.price_call_mc(*CASE, [0.0] * 30)[1], 0.0)
+
+    def test_versions_agree(self):
+        draws = list(mc.normal_draws(10**4, 1))
+        a, b = mc.price_call_mc_sums(*CASE, draws), mc.price_call_mc(*CASE, draws)
+        self.assertAlmostEqual(a[0], b[0], delta=1e-10)
+        self.assertAlmostEqual(a[1], b[1], delta=1e-10)
+
+    def test_generator_equals_list(self):
+        for price in PRICERS:
+            with self.subTest(price.__name__):
+                self.assertEqual(price(*CASE, mc.normal_draws(100, 5)), price(*CASE, list(mc.normal_draws(100, 5))))
+
+
 if __name__ == "__main__":
     unittest.main()
