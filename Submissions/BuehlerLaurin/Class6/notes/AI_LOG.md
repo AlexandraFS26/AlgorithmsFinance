@@ -15,3 +15,4 @@ Agents: Claude Code (main agent: requirements, tests, code, benchmark, README), 
 | 16:35 | Planning chat | Test cleanup (import at top, unused variable) | accepted | tests/test_mc.py |
 | – | Claude Code | Rejected own ideas: no CLI options, no plotting, no separate summary CSV (slide 8: no bells and whistles; one raw CSV) | rejected | – |
 | 16:23 | Codex | Blind tests from notes/TASK.md, REQUIREMENTS, INTERFACE (no solution code seen), job 20261204T162310_develop | pending: collected tests are committed separately, then run against the solution commit | check/ |
+| 16:40 | Planning chat / Claude Code | Optional z* shortcut to skip exp for out-of-the-money draws | rejected after measurement (small gain, extra boundary argument; see DECISIONS D-opt) | notes/DECISIONS.md |
