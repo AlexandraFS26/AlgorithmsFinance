@@ -44,7 +44,7 @@ def price_call_mc_sums(S0, K, r, sigma, T, draws):
     return disc * c, disc * sqrt(var / m)
 
 
-def price_call_mc(S0, K, r, sigma, T, draws):
+def price_call_mc_welford(S0, K, r, sigma, T, draws):
     """Version 2: same interface and result, variance by Welford's update.
 
     Updates the mean and the sum of squared deviations M once per draw, so it
@@ -65,3 +65,32 @@ def price_call_mc(S0, K, r, sigma, T, draws):
         raise ValueError("need at least two draws")
     disc = exp(-r * T)
     return disc * mean, disc * sqrt(M / (k - 1) / k)
+
+
+def price_call_mc(S0, K, r, sigma, T, draws):
+    """Version 3, the final one: Welford's update on the positive payoffs only.
+
+    S_T > K exactly when Z > z_star = (ln K - a) / v. Draws at or below z_star
+    have payoff 0: they are only counted, with no exp and no update (46% of the
+    draws in the running case). At the end the zero payoffs are merged in one
+    step: combining k values (mean u, squared deviations M) with n - k zeros
+    gives mean u k / n and squared deviations M + u^2 k (n - k) / n.
+    """
+    a, v = _log_price_terms(S0, K, sigma, T, r)
+    z_star = (log(K) - a) / v
+    n = k = 0
+    mean = M = 0.0
+    for z in draws:
+        n += 1
+        if z > z_star:
+            y = exp(a + v * z) - K
+            if y > 0.0:  # rounding can leave y <= 0 right at z_star: a zero payoff
+                k += 1
+                d = y - mean
+                mean += d / k
+                M += d * (y - mean)
+    if n < 2:
+        raise ValueError("need at least two draws")
+    M += mean * mean * k * (n - k) / n
+    disc = exp(-r * T)
+    return disc * mean * k / n, disc * sqrt(M / (n - 1) / n)

@@ -8,11 +8,12 @@ import unittest
 from math import sqrt
 
 from draws import grid_draws, normal_draws
-from pricer import black_scholes_call, price_call_mc, price_call_mc_sums
+from pricer import (black_scholes_call, price_call_mc, price_call_mc_sums,
+                    price_call_mc_welford)
 
 CASE = (100.0, 100.0, 0.04, 0.20, 1.0)  # S0, K, r, sigma, T
 BS_PRICE = 9.9251
-PRICERS = [price_call_mc_sums, price_call_mc]
+PRICERS = [price_call_mc_sums, price_call_mc_welford, price_call_mc]
 
 
 class TestBlackScholes(unittest.TestCase):
@@ -91,12 +92,28 @@ class TestLargePayoffSmallSpread(unittest.TestCase):
     ARGS = (1e8, 1.0, 0.0, 1e-7, 1.0)
     Z = [0.5, -1.0, 1.5, 0.0, -0.5]
 
-    def test_welford(self):
-        self.assertAlmostEqual(price_call_mc(*self.ARGS, self.Z)[1], 4.3012, delta=1e-3)
+    def test_welford_versions(self):
+        for price in (price_call_mc_welford, price_call_mc):
+            with self.subTest(price.__name__):
+                self.assertAlmostEqual(price(*self.ARGS, self.Z)[1], 4.3012, delta=1e-3)
 
     @unittest.expectedFailure  # s2 - m C^2 loses digits: it returns 4.2895
     def test_two_sums(self):
         self.assertAlmostEqual(price_call_mc_sums(*self.ARGS, self.Z)[1], 4.3012, delta=1e-3)
+
+
+class TestSkippedZeroPayoffs(unittest.TestCase):
+    """Version 3 skips draws with payoff 0 and merges them at the end."""
+
+    def test_all_draws_below_the_strike(self):
+        # Z = -1 and -2: S_T = 83.5 and 68.4 < 100, so every payoff is 0
+        self.assertEqual(price_call_mc(*CASE, [-1.0, -2.0]), (0.0, 0.0))
+
+    def test_same_as_welford_on_random_draws(self):
+        # The merge formula must reproduce the plain Welford result.
+        z = list(normal_draws(10_000, 5))
+        for a, b in zip(price_call_mc(*CASE, z), price_call_mc_welford(*CASE, z)):
+            self.assertAlmostEqual(a, b, delta=1e-9)
 
 
 class TestDraws(unittest.TestCase):

@@ -12,7 +12,7 @@ from pathlib import Path
 from time import perf_counter
 
 from draws import grid_draws, normal_draws
-from pricer import price_call_mc, price_call_mc_sums
+from pricer import price_call_mc, price_call_mc_sums, price_call_mc_welford
 
 CASE = (100.0, 100.0, 0.04, 0.20, 1.0)
 SEED = 42
@@ -20,7 +20,8 @@ REPEATS = 3
 MS = [10, 100, 1_000, 10_000, 100_000, 1_000_000]
 VERSIONS = [  # (name, pricer, draw generator)
     ("sums", price_call_mc_sums, lambda m: normal_draws(m, SEED)),
-    ("welford", price_call_mc, lambda m: normal_draws(m, SEED)),
+    ("welford", price_call_mc_welford, lambda m: normal_draws(m, SEED)),
+    ("skip", price_call_mc, lambda m: normal_draws(m, SEED)),
     ("grid", price_call_mc, grid_draws),
 ]
 OUT = Path(__file__).parent / "results"
@@ -61,7 +62,7 @@ def main():
         peak = tracemalloc.get_traced_memory()[1]
         tracemalloc.stop()
         del draws
-        rows.append(("welford", m, SEED, 1, phase, "", est, se, peak))
+        rows.append(("skip", m, SEED, 1, phase, "", est, se, peak))
 
     OUT.mkdir(exist_ok=True)
     with open(OUT / "raw.csv", "w", newline="") as f:
