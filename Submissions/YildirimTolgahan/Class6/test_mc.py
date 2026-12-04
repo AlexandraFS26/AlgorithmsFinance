@@ -127,6 +127,3 @@ class Draws(unittest.TestCase):
         self.assertEqual(list(mc.grid_draws(0)), [])
         self.assertEqual(list(mc.normal_draws(0, 1)), [])
 
-
-if __name__ == "__main__":
-    unittest.main()

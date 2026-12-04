@@ -46,13 +46,8 @@ def price_call_mc_sums(S0, K, r, sigma, T, draws):
 
 
 def price_call_mc(S0, K, r, sigma, T, draws):
-    """Version 2: Welford's update applied to a block of draws at once, so the arithmetic runs in C.
-
-    Draws at or below zs pay nothing and are skipped. For the others e = exp(b * z) and the payoff is
-    a * e - K. Subtracting the block's first e before squaring avoids the cancellation of version 1.
-    Two groups (k, mean, M) and (n, y, My) merge to M + My + k * n / (k + n) * (y - mean)^2;
-    for n = 1 this is Welford's update, and for a group of zeros it is the last step.
-    """
+    """Version 2: Welford's update on blocks of draws, so the sums run in C. Two groups (k, mean, M)
+    and (n, y, My) merge to M + My + k * n / (k + n) * (y - mean)^2; n = 1 is Welford's update."""
     a, b, d = _setup(S0, K, r, sigma, T)
     zs = (log(K) - log(S0) - (r - sigma * sigma / 2) * T) / b
     draws = iter(draws)
@@ -62,7 +57,7 @@ def price_call_mc(S0, K, r, sigma, T, draws):
         e = [exp(b * z) for z in block if not z <= zs]          # "not <=" lets a NaN draw through
         if e:
             n, p = len(e), e[0]
-            w = [x - p for x in e]
+            w = [x - p for x in e]                              # small numbers: no cancellation below
             s = sum(w)
             g = a * (p + s / n) - K - mean                      # block mean minus running mean
             M += a * a * (sumprod(w, w) - s * s / n) + k * n / (k + n) * g * g
@@ -70,5 +65,5 @@ def price_call_mc(S0, K, r, sigma, T, draws):
             mean += g * n / k
     if m < 2:
         raise ValueError("need at least two draws")
-    M += k * (m - k) / m * mean * mean
+    M += k * (m - k) / m * mean * mean                          # merge the m - k zero payoffs
     return d * mean * k / m, d * sqrt(M / (m - 1) / m)
