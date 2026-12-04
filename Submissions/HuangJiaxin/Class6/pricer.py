@@ -1,0 +1,44 @@
+"""PriceCallMC (Class 6) and the Black-Scholes price it is checked against."""
+from math import exp, log, sqrt
+from statistics import NormalDist
+
+_cdf = NormalDist().cdf
+
+
+def black_scholes_call(S0, K, r, sigma, T):
+    """Closed-form European call price under geometric Brownian motion."""
+    d1 = (log(S0 / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * sqrt(T))
+    d2 = d1 - sigma * sqrt(T)
+    return S0 * _cdf(d1) - K * exp(-r * T) * _cdf(d2)
+
+
+def _log_price_terms(S0, K, sigma, T, r):
+    """Check inputs; return a, v with ln S_T = a + v * Z."""
+    if S0 <= 0 or K <= 0 or sigma <= 0 or T <= 0:
+        raise ValueError("S0, K, sigma and T must be positive")
+    return log(S0) + (r - 0.5 * sigma * sigma) * T, sigma * sqrt(T)
+
+
+def price_call_mc(S0, K, r, sigma, T, draws):
+    """Estimate the call price from standard normal draws (any iterable).
+
+    Returns (estimate, standard_error). Streams the draws: two running sums,
+    no draw is stored. The discount factor is applied once at the end.
+    """
+    a, v = _log_price_terms(S0, K, sigma, T, r)
+    s = s2 = 0.0
+    m = 0
+    for z in draws:
+        m += 1
+        y = exp(a + v * z) - K
+        if y > 0.0:
+            s += y
+            s2 += y * y
+    if m < 2:
+        raise ValueError("need at least two draws")
+    c = s / m
+    # s2 - m c^2 subtracts two nearly equal numbers; for seven equal payoffs it
+    # comes out as -3.6e-15 and sqrt fails. Clamp at 0 (Welford avoids this).
+    var = max((s2 - m * c * c) / (m - 1), 0.0)
+    disc = exp(-r * T)
+    return disc * c, disc * sqrt(var / m)
