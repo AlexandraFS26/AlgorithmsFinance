@@ -8,7 +8,6 @@ import mc
 
 P = (100, 100, 0.04, 0.2, 1)
 BOTH = (mc.price_call_mc_sums, mc.price_call_mc)
-REVISED = BOTH[1:]
 NAN = float("nan")
 
 
@@ -83,23 +82,26 @@ class NewCases(unittest.TestCase):          # added with the revision; the sums 
         rng = random.Random(1)
         for _ in range(200):
             draws = [rng.uniform(-2, 2)] * rng.randint(2, 50)
-            for f in REVISED:
-                self.assertEqual(f(rng.uniform(1, 1e6), 100, 0.04, 0.2, 1, draws)[1], 0.0)
+            self.assertEqual(mc.price_call_mc(rng.uniform(1, 1e6), 100, 0.04, 0.2, 1, draws)[1], 0.0)
 
     def test_small_variance(self):
         z = list(mc.normal_draws(1000, 7))
         ref = 1e6 * 1e-7 * statistics.stdev(z) / math.sqrt(1000)     # payoff is linear in z to 1e-7
-        for f in REVISED:
-            self.assertAlmostEqual(f(1e6, 1, 0, 1e-7, 1, z)[1], ref, delta=1e-8)
+        self.assertAlmostEqual(mc.price_call_mc(1e6, 1, 0, 1e-7, 1, z)[1], ref, delta=1e-8)
 
     def test_scale(self):
         z = list(mc.normal_draws(1000, 5))
-        for f in REVISED:
-            est, se = f(*P, z)
-            for c in (1e-100, 1e-6, 1e6, 1e100):
-                got = f(100 * c, 100 * c, 0.04, 0.2, 1, z)
-                self.assertTrue(math.isclose(got[0], est * c, rel_tol=1e-12))
-                self.assertTrue(math.isclose(got[1], se * c, rel_tol=1e-12))
+        est, se = mc.price_call_mc(*P, z)
+        for c in (1e-100, 1e-6, 1e6, 1e100):
+            got = mc.price_call_mc(100 * c, 100 * c, 0.04, 0.2, 1, z)
+            self.assertTrue(math.isclose(got[0], est * c, rel_tol=1e-12))
+            self.assertTrue(math.isclose(got[1], se * c, rel_tol=1e-12))
+
+    def test_many_blocks(self):             # 20,000 draws span five blocks; version 1 is the reference
+        z = list(mc.normal_draws(20000, 8))
+        for K in (60, 100, 150):
+            pair = zip(mc.price_call_mc(100, K, 0.04, 0.2, 1, iter(z)), mc.price_call_mc_sums(100, K, 0.04, 0.2, 1, z))
+            self.assertTrue(all(math.isclose(g, w, rel_tol=1e-9) for g, w in pair))
 
 
 class Draws(unittest.TestCase):

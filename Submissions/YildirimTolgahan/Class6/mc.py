@@ -1,7 +1,7 @@
 """Class 6 lab: Monte Carlo price of a European call. Standard library only."""
 import random
 from itertools import islice
-from math import exp, inf, log, sqrt
+from math import exp, inf, log, sqrt, sumprod
 from statistics import NormalDist
 
 INV, CDF = NormalDist().inv_cdf, NormalDist().cdf
@@ -46,21 +46,29 @@ def price_call_mc_sums(S0, K, r, sigma, T, draws):
 
 
 def price_call_mc(S0, K, r, sigma, T, draws):
-    """Version 2: Welford's update on the positive payoffs; the zero payoffs are merged at the end."""
+    """Version 2: Welford's update applied to a block of draws at once, so the arithmetic runs in C.
+
+    Draws at or below zs pay nothing and are skipped. For the others e = exp(b * z) and the payoff is
+    a * e - K. Subtracting the block's first e before squaring avoids the cancellation of version 1.
+    Two groups (k, mean, M) and (n, y, My) merge to M + My + k * n / (k + n) * (y - mean)^2;
+    for n = 1 this is Welford's update, and for a group of zeros it is the last step.
+    """
     a, b, d = _setup(S0, K, r, sigma, T)
-    zs = (log(K) - log(S0) - (r - sigma * sigma / 2) * T) / b   # the payoff is zero when z <= zs
+    zs = (log(K) - log(S0) - (r - sigma * sigma / 2) * T) / b
+    draws = iter(draws)
     m, k, mean, M = 0, 0, 0.0, 0.0
-    for z in draws:
-        m += 1
-        if z <= zs:                             # out of the money: no exp, no update (NaN passes)
-            continue
-        y = a * exp(b * z) - K
-        k += 1
-        delta = y - mean
-        mean += delta / k
-        M += delta * (y - mean)
+    while block := list(islice(draws, 4096)):
+        m += len(block)
+        e = [exp(b * z) for z in block if not z <= zs]          # "not <=" lets a NaN draw through
+        if e:
+            n, p = len(e), e[0]
+            w = [x - p for x in e]
+            s = sum(w)
+            g = a * (p + s / n) - K - mean                      # block mean minus running mean
+            M += a * a * (sumprod(w, w) - s * s / n) + k * n / (k + n) * g * g
+            k += n
+            mean += g * n / k
     if m < 2:
         raise ValueError("need at least two draws")
-    # k payoffs with this mean plus m - k zeros: squared deviations about the joint mean k/m * mean
     M += k * (m - k) / m * mean * mean
     return d * mean * k / m, d * sqrt(M / (m - 1) / m)
