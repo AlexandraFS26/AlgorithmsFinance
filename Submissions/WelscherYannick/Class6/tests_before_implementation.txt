@@ -1,0 +1,27 @@
+ERROR: test_running_case (test_mc.TestBlackScholes.test_running_case)
+ERROR: test_moments (test_mc.TestNormalDraws.test_moments)
+ERROR: test_same_seed (test_mc.TestNormalDraws.test_same_seed)
+ERROR: test_u_zero_is_redrawn (test_mc.TestNormalDraws.test_u_zero_is_redrawn)
+ERROR: test_coverage (test_mc.TestPricers.test_coverage) [price_call_mc_sums]
+ERROR: test_coverage (test_mc.TestPricers.test_coverage) [price_call_mc]
+ERROR: test_far_out_of_the_money (test_mc.TestPricers.test_far_out_of_the_money) [price_call_mc_sums]
+ERROR: test_far_out_of_the_money (test_mc.TestPricers.test_far_out_of_the_money) [price_call_mc]
+ERROR: test_input_errors (test_mc.TestPricers.test_input_errors) [price_call_mc_sums] (m=0)
+ERROR: test_input_errors (test_mc.TestPricers.test_input_errors) [price_call_mc_sums] (m=1)
+ERROR: test_input_errors (test_mc.TestPricers.test_input_errors) [price_call_mc_sums] (name='S0', value=0.0)
+ERROR: test_input_errors (test_mc.TestPricers.test_input_errors) [price_call_mc_sums] (name='S0', value=-1.0)
+ERROR: test_input_errors (test_mc.TestPricers.test_input_errors) [price_call_mc_sums] (name='K', value=0.0)
+ERROR: test_input_errors (test_mc.TestPricers.test_input_errors) [price_call_mc_sums] (name='K', value=-1.0)
+ERROR: test_input_errors (test_mc.TestPricers.test_input_errors) [price_call_mc_sums] (name='sigma', value=0.0)
+ERROR: test_input_errors (test_mc.TestPricers.test_input_errors) [price_call_mc_sums] (name='sigma', value=-1.0)
+ERROR: test_input_errors (test_mc.TestPricers.test_input_errors) [price_call_mc_sums] (name='T', value=0.0)
+ERROR: test_input_errors (test_mc.TestPricers.test_input_errors) [price_call_mc_sums] (name='T', value=-1.0)
+ERROR: test_input_errors (test_mc.TestPricers.test_input_errors)
+ERROR: test_same_seed_same_result (test_mc.TestPricers.test_same_seed_same_result) [price_call_mc_sums]
+ERROR: test_same_seed_same_result (test_mc.TestPricers.test_same_seed_same_result) [price_call_mc]
+ERROR: test_seven_zero_draws (test_mc.TestPricers.test_seven_zero_draws) [price_call_mc_sums]
+ERROR: test_seven_zero_draws (test_mc.TestPricers.test_seven_zero_draws) [price_call_mc]
+ERROR: test_trace (test_mc.TestPricers.test_trace) [price_call_mc_sums]
+ERROR: test_trace (test_mc.TestPricers.test_trace) [price_call_mc]
+Ran 10 tests in 0.003s
+FAILED (errors=25)
