@@ -25,10 +25,10 @@ Why: s2 − m·Ĉ² subtracts two nearly equal numbers. With seven draws Z = 0 i
 
 | m | draws (s) | estimate sums (s) | estimate Welford (s) | total sums, ns/path | total Welford, ns/path | √m·SE |
 |---|---|---|---|---|---|---|
-| 10³ | 0.0002 | 0.0001 | 0.0002 | 380 | 461 | 15.49 |
-| 10⁴ | 0.0022 | 0.0013 | 0.0020 | 357 | 427 | 14.41 |
-| 10⁵ | 0.0197 | 0.0123 | 0.0172 | 312 | 358 | 14.44 |
-| 10⁶ | 0.2227 | 0.1263 | 0.1576 | 342 | 383 | 14.40 |
+| 10³ | 0.0002 | 0.0001 | 0.0001 | 295 | 326 | 15.49 |
+| 10⁴ | 0.0017 | 0.0010 | 0.0014 | 268 | 314 | 14.41 |
+| 10⁵ | 0.0209 | 0.0117 | 0.0172 | 326 | 378 | 14.44 |
+| 10⁶ | 0.2488 | 0.1258 | 0.1744 | 371 | 427 | 14.40 |
 
-The cost per path stays roughly constant, so the cost is Θ(m). √m·SE settles at σ_Y ≈ 14.4. Welford's estimation is about 25–55 % slower than the sums version: it does one division per draw and updates on every draw, including zero payoffs.
+The cost per path stays roughly constant, so the cost is Θ(m). √m·SE settles at σ_Y ≈ 14.4. Welford's estimation is 34–47 % slower than the sums version: it does one division per draw and updates on every draw, including zero payoffs.
 Memory at m = 10⁶ (printed by bench.py): peak traced bytes are 3,336 for streamed draws (generator) and 32,449,896 for stored draws (list).
