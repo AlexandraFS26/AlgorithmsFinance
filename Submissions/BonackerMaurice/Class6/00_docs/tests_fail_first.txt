@@ -1,0 +1,18 @@
+test_mc (unittest.loader._FailedTest.test_mc) ... ERROR
+
+======================================================================
+ERROR: test_mc (unittest.loader._FailedTest.test_mc)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mc
+Traceback (most recent call last):
+  File "C:\Users\bonac\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "C:\dev\AF\Submissions\BonackerMaurice\Class6\test_mc.py", line 5, in <module>
+    import mc
+ModuleNotFoundError: No module named 'mc'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
