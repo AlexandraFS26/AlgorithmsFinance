@@ -19,8 +19,8 @@ def _log_price_terms(S0, K, sigma, T, r):
     return log(S0) + (r - 0.5 * sigma * sigma) * T, sigma * sqrt(T)
 
 
-def price_call_mc(S0, K, r, sigma, T, draws):
-    """Estimate the call price from standard normal draws (any iterable).
+def price_call_mc_sums(S0, K, r, sigma, T, draws):
+    """Version 1: estimate the call price from standard normal draws (any iterable).
 
     Returns (estimate, standard_error). Streams the draws: two running sums,
     no draw is stored. The discount factor is applied once at the end.
@@ -42,3 +42,26 @@ def price_call_mc(S0, K, r, sigma, T, draws):
     var = max((s2 - m * c * c) / (m - 1), 0.0)
     disc = exp(-r * T)
     return disc * c, disc * sqrt(var / m)
+
+
+def price_call_mc(S0, K, r, sigma, T, draws):
+    """Version 2: same interface and result, variance by Welford's update.
+
+    Updates the mean and the sum of squared deviations M once per draw, so it
+    never subtracts two large, nearly equal sums.
+    """
+    a, v = _log_price_terms(S0, K, sigma, T, r)
+    k = 0
+    mean = M = 0.0
+    for z in draws:
+        y = exp(a + v * z) - K
+        if y < 0.0:
+            y = 0.0
+        k += 1
+        d = y - mean
+        mean += d / k
+        M += d * (y - mean)
+    if k < 2:
+        raise ValueError("need at least two draws")
+    disc = exp(-r * T)
+    return disc * mean, disc * sqrt(M / (k - 1) / k)

@@ -8,11 +8,11 @@ import unittest
 from math import sqrt
 
 from draws import grid_draws, normal_draws
-from pricer import black_scholes_call, price_call_mc
+from pricer import black_scholes_call, price_call_mc, price_call_mc_sums
 
 CASE = (100.0, 100.0, 0.04, 0.20, 1.0)  # S0, K, r, sigma, T
 BS_PRICE = 9.9251
-PRICERS = [price_call_mc]
+PRICERS = [price_call_mc_sums, price_call_mc]
 
 
 class TestBlackScholes(unittest.TestCase):
@@ -78,6 +78,25 @@ class TestPricer(unittest.TestCase):
                     est, se = price(*CASE, normal_draws(1000, seed))
                     hits += abs(est - BS_PRICE) <= 1.96 * se
                 self.assertTrue(184 <= hits <= 196, hits)
+
+
+class TestLargePayoffSmallSpread(unittest.TestCase):
+    """New case after the revision: payoffs near 1e8 that differ by about 10.
+
+    With r = 0 and tiny sigma, Y ~ S0 (1 + sigma Z) - K, so the standard error is
+    S0 * sigma * sd(Z) / sqrt(5). By hand for the slide trace: the Z deviations
+    from their mean 0.1 are 0.4, -1.1, 1.4, -0.1, -0.6; squares sum to 3.7;
+    sd(Z) = sqrt(3.7 / 4) = 0.96177; SE = 10 * 0.96177 / sqrt(5) = 4.3012.
+    """
+    ARGS = (1e8, 1.0, 0.0, 1e-7, 1.0)
+    Z = [0.5, -1.0, 1.5, 0.0, -0.5]
+
+    def test_welford(self):
+        self.assertAlmostEqual(price_call_mc(*self.ARGS, self.Z)[1], 4.3012, delta=1e-3)
+
+    @unittest.expectedFailure  # s2 - m C^2 loses digits: it returns 4.2895
+    def test_two_sums(self):
+        self.assertAlmostEqual(price_call_mc_sums(*self.ARGS, self.Z)[1], 4.3012, delta=1e-3)
 
 
 class TestDraws(unittest.TestCase):
