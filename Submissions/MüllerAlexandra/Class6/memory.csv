@@ -1,0 +1,3 @@
+version,m,input,peak_traced_bytes
+welford,1000000,streamed,2836
+welford,1000000,stored,32450048

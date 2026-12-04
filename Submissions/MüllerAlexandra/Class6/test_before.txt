@@ -1,0 +1,304 @@
+test_running_case (test_mc.TestBlackScholes.test_running_case) ... ERROR
+test_count_and_repeatable (test_mc.TestNormalDraws.test_count_and_repeatable) ... ok
+test_mean (test_mc.TestNormalDraws.test_mean) ... ok
+test_share_below_1_96 (test_mc.TestNormalDraws.test_share_below_1_96) ... ok
+test_variance (test_mc.TestNormalDraws.test_variance) ... ok
+test_class6_trace (test_mc.TestPricers.test_class6_trace) ... 
+  test_class6_trace (test_mc.TestPricers.test_class6_trace) [price_call_mc] ... ERROR
+  test_class6_trace (test_mc.TestPricers.test_class6_trace) [price_call_mc_welford] ... ERROR
+test_coverage_of_95_percent_intervals (test_mc.TestPricers.test_coverage_of_95_percent_intervals) ... 
+  test_coverage_of_95_percent_intervals (test_mc.TestPricers.test_coverage_of_95_percent_intervals) [price_call_mc] ... ERROR
+  test_coverage_of_95_percent_intervals (test_mc.TestPricers.test_coverage_of_95_percent_intervals) [price_call_mc_welford] ... ERROR
+test_far_out_of_the_money_is_zero (test_mc.TestPricers.test_far_out_of_the_money_is_zero) ... 
+  test_far_out_of_the_money_is_zero (test_mc.TestPricers.test_far_out_of_the_money_is_zero) [price_call_mc] ... ERROR
+  test_far_out_of_the_money_is_zero (test_mc.TestPricers.test_far_out_of_the_money_is_zero) [price_call_mc_welford] ... ERROR
+test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) ... 
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(100.0, 100.0, 0.04, 0.2, 1.0), m=1) ... ERROR
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(100.0, 100.0, 0.04, 0.2, 1.0), m=0) ... ERROR
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(100.0, 100.0, 0.04, 0.0, 1.0), m=2) ... ERROR
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(0.0, 100.0, 0.04, 0.2, 1.0), m=2) ... ERROR
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(100.0, -1.0, 0.04, 0.2, 1.0), m=2) ... ERROR
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(100.0, 100.0, 0.04, 0.2, 0.0), m=2) ... ERROR
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(100.0, 100.0, 0.04, 0.2, 1.0), m=1) ... ERROR
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(100.0, 100.0, 0.04, 0.2, 1.0), m=0) ... ERROR
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(100.0, 100.0, 0.04, 0.0, 1.0), m=2) ... ERROR
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(0.0, 100.0, 0.04, 0.2, 1.0), m=2) ... ERROR
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(100.0, -1.0, 0.04, 0.2, 1.0), m=2) ... ERROR
+  test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(100.0, 100.0, 0.04, 0.2, 0.0), m=2) ... ERROR
+test_same_seed_same_result (test_mc.TestPricers.test_same_seed_same_result) ... 
+  test_same_seed_same_result (test_mc.TestPricers.test_same_seed_same_result) [price_call_mc] ... ERROR
+  test_same_seed_same_result (test_mc.TestPricers.test_same_seed_same_result) [price_call_mc_welford] ... ERROR
+test_seven_zero_draws (test_mc.TestPricers.test_seven_zero_draws) ... 
+  test_seven_zero_draws (test_mc.TestPricers.test_seven_zero_draws) [price_call_mc] ... ERROR
+  test_seven_zero_draws (test_mc.TestPricers.test_seven_zero_draws) [price_call_mc_welford] ... ERROR
+test_versions_agree (test_mc.TestPricers.test_versions_agree) ... ERROR
+
+======================================================================
+ERROR: test_running_case (test_mc.TestBlackScholes.test_running_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 18, in test_running_case
+    self.assertAlmostEqual(black_scholes_call(*CASE), BS, delta=1e-4)
+                           ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 25, in black_scholes_call
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_class6_trace (test_mc.TestPricers.test_class6_trace) [price_call_mc]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 26, in test_class6_trace
+    est, se = price(*CASE, [0.5, -1.0, 1.5, 0.0, -0.5])
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_class6_trace (test_mc.TestPricers.test_class6_trace) [price_call_mc_welford]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 26, in test_class6_trace
+    est, se = price(*CASE, [0.5, -1.0, 1.5, 0.0, -0.5])
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 35, in price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_coverage_of_95_percent_intervals (test_mc.TestPricers.test_coverage_of_95_percent_intervals) [price_call_mc]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 79, in test_coverage_of_95_percent_intervals
+    est, se = price(*CASE, normal_draws(1000, seed))
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_coverage_of_95_percent_intervals (test_mc.TestPricers.test_coverage_of_95_percent_intervals) [price_call_mc_welford]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 79, in test_coverage_of_95_percent_intervals
+    est, se = price(*CASE, normal_draws(1000, seed))
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 35, in price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_far_out_of_the_money_is_zero (test_mc.TestPricers.test_far_out_of_the_money_is_zero) [price_call_mc]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 42, in test_far_out_of_the_money_is_zero
+    self.assertEqual(price(100.0, 1e9, 0.04, 0.2, 1.0, normal_draws(100, 1)), (0.0, 0.0))
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_far_out_of_the_money_is_zero (test_mc.TestPricers.test_far_out_of_the_money_is_zero) [price_call_mc_welford]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 42, in test_far_out_of_the_money_is_zero
+    self.assertEqual(price(100.0, 1e9, 0.04, 0.2, 1.0, normal_draws(100, 1)), (0.0, 0.0))
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 35, in price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(100.0, 100.0, 0.04, 0.2, 1.0), m=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(100.0, 100.0, 0.04, 0.2, 1.0), m=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(100.0, 100.0, 0.04, 0.0, 1.0), m=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(0.0, 100.0, 0.04, 0.2, 1.0), m=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(100.0, -1.0, 0.04, 0.2, 1.0), m=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc] (params=(100.0, 100.0, 0.04, 0.2, 0.0), m=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(100.0, 100.0, 0.04, 0.2, 1.0), m=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 35, in price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(100.0, 100.0, 0.04, 0.2, 1.0), m=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 35, in price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(100.0, 100.0, 0.04, 0.0, 1.0), m=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 35, in price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(0.0, 100.0, 0.04, 0.2, 1.0), m=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 35, in price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(100.0, -1.0, 0.04, 0.2, 1.0), m=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 35, in price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) [price_call_mc_welford] (params=(100.0, 100.0, 0.04, 0.2, 0.0), m=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 57, in test_invalid_inputs_raise
+    price(*params, draws)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 35, in price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_same_seed_same_result (test_mc.TestPricers.test_same_seed_same_result) [price_call_mc]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 62, in test_same_seed_same_result
+    a = price(*CASE, normal_draws(1000, 7))
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_same_seed_same_result (test_mc.TestPricers.test_same_seed_same_result) [price_call_mc_welford]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 62, in test_same_seed_same_result
+    a = price(*CASE, normal_draws(1000, 7))
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 35, in price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_seven_zero_draws (test_mc.TestPricers.test_seven_zero_draws) [price_call_mc]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 35, in test_seven_zero_draws
+    est, se = price(*CASE, [0.0] * 7)
+              ~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_seven_zero_draws (test_mc.TestPricers.test_seven_zero_draws) [price_call_mc_welford]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 35, in test_seven_zero_draws
+    est, se = price(*CASE, [0.0] * 7)
+              ~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 35, in price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_versions_agree (test_mc.TestPricers.test_versions_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 68, in test_versions_agree
+    (e1, s1), (e2, s2) = (p(*CASE, draws) for p in PRICERS)
+    ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\test_mc.py", line 68, in <genexpr>
+    (e1, s1), (e2, s2) = (p(*CASE, draws) for p in PRICERS)
+                          ~^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Class6\mc.py", line 30, in price_call_mc
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.064s
+
+FAILED (errors=24)

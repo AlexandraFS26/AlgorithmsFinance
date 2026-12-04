@@ -1,0 +1,18 @@
+test_running_case (test_mc.TestBlackScholes.test_running_case) ... ok
+test_count_and_repeatable (test_mc.TestNormalDraws.test_count_and_repeatable) ... ok
+test_mean (test_mc.TestNormalDraws.test_mean) ... ok
+test_share_below_1_96 (test_mc.TestNormalDraws.test_share_below_1_96) ... ok
+test_variance (test_mc.TestNormalDraws.test_variance) ... ok
+test_class6_trace (test_mc.TestPricers.test_class6_trace) ... ok
+test_coverage_of_95_percent_intervals (test_mc.TestPricers.test_coverage_of_95_percent_intervals) ... ok
+test_far_out_of_the_money_is_zero (test_mc.TestPricers.test_far_out_of_the_money_is_zero) ... ok
+test_invalid_inputs_raise (test_mc.TestPricers.test_invalid_inputs_raise) ... ok
+test_same_seed_same_result (test_mc.TestPricers.test_same_seed_same_result) ... ok
+test_seven_zero_draws (test_mc.TestPricers.test_seven_zero_draws) ... ok
+test_versions_agree (test_mc.TestPricers.test_versions_agree) ... ok
+test_welford_constant_payoffs_exactly_zero (test_mc.TestPricers.test_welford_constant_payoffs_exactly_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.285s
+
+OK
