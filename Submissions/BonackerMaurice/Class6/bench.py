@@ -31,6 +31,7 @@ def main():
                     rows += [(name, m, SEED, rep, "draws", t_draws, "", ""),
                              (name, m, SEED, rep, "estimate", t_est, est, se),
                              (name, m, SEED, rep, "total", t_draws + t_est, est, se)]
+            del z  # free the draws before the next repeat builds a new list
     with open(Path(__file__).with_name("results.csv"), "w", newline="") as f:
         out = csv.writer(f)
         out.writerow(("version", "m", "seed", "repeat", "phase", "seconds", "estimate", "standard_error"))

@@ -31,6 +31,14 @@ class DrawTests(unittest.TestCase):
         self.assertEqual(list(mc.normal_draws(100, 7)), list(mc.normal_draws(100, 7)))
         self.assertNotEqual(list(mc.normal_draws(100, 7)), list(mc.normal_draws(100, 8)))
 
+    def test_grid_draws_two(self):
+        # Midpoints u = 1/4, 3/4: Phi^-1(3/4) = 0.6744897501960817 (the upper quartile), symmetric.
+        for got, want in zip(mc.grid_draws(2), (-0.6744897501960817, 0.6744897501960817), strict=True):
+            self.assertAlmostEqual(got, want, delta=1e-12)
+
+    def test_slide_name(self):
+        self.assertIs(mc.price_call_mc, mc.price_call_mc_welford)
+
 
 class PricerTests:
     """Same tests for both pricer versions; subclasses set `name`."""
