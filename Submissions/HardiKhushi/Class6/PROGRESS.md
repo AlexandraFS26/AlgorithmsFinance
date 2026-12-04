@@ -189,3 +189,85 @@
 - Next: extend the same benchmark script for the required local runtime
   and accuracy measurements of both pricers. Step 5 needs its own review
   and commit approval.
+
+## Step 5: local runtime and accuracy benchmark (4 December 2026)
+
+- Step 4 was committed as `5163434`. The user reviewed Step 5 and approved
+  its local checkpoint commit on 4 December 2026. Scope: the benchmark,
+  expanded raw CSV, and progress/AI records.
+- Extended only the existing benchmark script, raw CSV and required records.
+  Pricing, draw generation and all 14 tests are unchanged. No new files,
+  folders, helper functions, dependencies or command-line options were added.
+- For m=1000, 10000, 100000 and 1000000, seed 42, warmed generation and both
+  pricers with a full-size list before measuring three repeats. Every repeat
+  times list materialization once with perf_counter, then times sums and
+  Welford on that same list. Fixed functions and inputs remain identical.
+- Previous lists are released outside the timers. Tests, printing, CSV output
+  and memory tracing are excluded. The script emits raw CSV on stdout and
+  median summaries on stderr; its existing run command still applies.
+- Total is explicitly generation_seconds + estimation_seconds for each
+  repeat, not a separately measured end-to-end operation. The reported
+  total median is the median of those three sums, which can differ from
+  adding the generation median and estimation median.
+- Generation is measured once per repeat and shared by both versions;
+  the duplicated generation rows identify this common cost, not independent
+  generation measurements. Accuracy fields in every phase describe that
+  repeat's associated pricing output.
+- The CSV now has 82 raw rows: the original 10 accuracy cases, preserving
+  all their previous values, plus 2 versions * 4 sizes * 3 repeats *
+  3 phases = 72 actual timing records. Added scaled_standard_error =
+  sqrt(m) * standard_error; retained every raw repeat, not only medians.
+
+### Median runtime results
+
+| m | Version | Generation (s) | Estimation (s) | Total (s) | Estimation ns/path |
+| ---: | :--- | ---: | ---: | ---: | ---: |
+| 1,000 | sums | 6.32500742e-05 | 6.65839761e-05 | 0.00012983405 | 66.5840 |
+| 1,000 | Welford | 6.32500742e-05 | 8.09158664e-05 | 0.000144290971 | 80.9159 |
+| 10,000 | sums | 0.000554708065 | 0.000651916955 | 0.00120450021 | 65.1917 |
+| 10,000 | Welford | 0.000554708065 | 0.000806999858 | 0.00136641576 | 80.7000 |
+| 100,000 | sums | 0.00563983317 | 0.00659674988 | 0.0122281248 | 65.9675 |
+| 100,000 | Welford | 0.00563983317 | 0.00825229194 | 0.0139904169 | 82.5229 |
+| 1,000,000 | sums | 0.0577405409 | 0.0673858339 | 0.125128167 | 67.3858 |
+| 1,000,000 | Welford | 0.0577405409 | 0.083418875 | 0.141066916 | 83.4189 |
+
+- Estimation cost per path is roughly constant (about 65-67 ns for sums,
+  81-83 ns for Welford), consistent with linear cost in m on this machine.
+  At one million draws Welford took about 24 percent more estimation time;
+  its benefit is numerical stability, as demonstrated by the Step 3 test.
+
+### Accuracy results (Welford; both versions agree to floating-point precision)
+
+| m | Estimate | Standard error | Absolute error vs 9.9251 | sqrt(m) * SE |
+| ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 10.6343485986 | 0.489917283862 | 0.709248598559 | 15.4925448209 |
+| 10,000 | 9.90939253244 | 0.144142273117 | 0.0157074675554 | 14.4142273117 |
+| 100,000 | 9.95149041395 | 0.0456772710369 | 0.0263904139527 | 14.4444213777 |
+| 1,000,000 | 9.91438297496 | 0.014401733647 | 0.0107170250352 | 14.401733647 |
+
+- At m=1000000, sqrt(m) * SE is 14.401733646959794 for Welford, close to
+  the expected 14.4. Each version's estimates and errors for every repeat
+  remain in the raw CSV. A single seed's realized error need not decrease
+  monotonically as m grows.
+- Run recorded at 2026-12-04T16:52:08+01:00 (Europe/Berlin), using Python
+  3.14.7 on macOS-26.6.2-arm64-arm-64bit-Mach-O. Algorithms and draw generators
+  match committed Step 4 code; measurement code and raw output are identified
+  by their SHA-256 digests below.
+- Benchmark SHA-256: `8ad1f9d0da87e5ea826c4df015315706912914e239bf286800bc5ceb73561c77`.
+- Raw CSV SHA-256: `08635f0dfb421b26a6c215c3ebd57f3b5125c7f54448b15b661c8e0b4d5beb8f`.
+- All 14 tests passed with `python3 -B -m unittest -v`. Verified 82 rows,
+  all required timing cases and three repeats, positive finite durations,
+  per-repeat totals, identical shared generation costs, preserved accuracy
+  values, and all eight reported median summaries against the raw samples.
+- Optional tracemalloc measurements are omitted to keep the required code
+  minimal. The pricers use constant extra state; the required pre-generated
+  timing lists themselves use O(m) space. No memory measurements are claimed.
+- Final verification passed: syntax, whitespace, unchanged pricing,
+  generation and tests, preserved accuracy values, 82 raw rows, provenance
+  hashes, and exact synchronization of both copies. Only four existing
+  Class6 files are modified; no new files, folders or staged changes.
+  The original Git index, branch head and merge files remain byte-for-byte
+  unchanged. Step 5 was reviewed and approved for a local checkpoint.
+  No upload is authorized.
+- Next: perform the final submission review and record the commit
+  identifier. Publication needs separate authorization.

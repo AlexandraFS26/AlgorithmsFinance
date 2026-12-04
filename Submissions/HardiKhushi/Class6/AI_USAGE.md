@@ -58,3 +58,19 @@
   and the relation to quasi-Monte Carlo without implementing extra methods.
 - The user explicitly approved the Step 4 local checkpoint commit on
   4 December 2026. Timing measurements and upload are outside that checkpoint.
+
+## Step 5 assistance
+
+- Extended the existing script for full-size warm-ups, three perf_counter
+  repeats, shared pre-generated lists, separate phase costs, and medians.
+  Kept both algorithms, generators and all tests unchanged.
+- Kept draw-list cleanup outside generation timing, and output outside all
+  timers. Defined total per repeat before taking the median; did not add
+  phase medians and mislabel the result as a median total.
+- Validated and retained every repeat in the one raw CSV. Preserved all
+  previous accuracy values, added sqrt(m) * SE, and recorded the actual
+  environment and file hashes in the progress notes.
+- Reported the measured speed/stability tradeoff without claiming Welford
+  is faster. Optional memory tracing was omitted to avoid extra code.
+- The user approved the Step 5 local checkpoint commit on 4 December 2026.
+  No upload is included or authorized.
