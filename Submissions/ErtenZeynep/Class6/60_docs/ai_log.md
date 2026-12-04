@@ -7,4 +7,9 @@ Stage 2 | Accepted | Define expected results independently before implementation
 Stage 3 | Accepted | Parameterize the task examples over both required pricer versions | Reruns unchanged correctness rules on each implementation.
 Stage 3 | Accepted | Test generator reproducibility, zero rejection, distribution, and coverage separately from pricing | Preserves the task's generator-estimator separation.
 Stage 3 | Accepted | Use `ValueError` for task-mandated invalid inputs | Provides one consistent exception contract where the PDF does not name a type.
+Stage 4 | Corrected | Implement synthetic draw generators before the estimator and keep their tests separate | Matches the task's required tests-and-synthetic-data-first sequence.
+Stage 4 | Accepted | Implement the baseline with one pass and running payoff sums | Matches the algorithm required on PDF page 4.
+Stage 4 | Accepted | Preserve the verified baseline and add Welford as a separate function | Improves numerical stability while retaining the required original version.
+Stage 4 | Accepted | Alternate pricer order and keep generation outside estimation timing | Makes the required local comparison fair and reproducible.
+Stage 4 | Accepted | Measure streamed and stored draws in separate tracemalloc runs | Includes list allocation while preventing cross-run peak contamination.
 

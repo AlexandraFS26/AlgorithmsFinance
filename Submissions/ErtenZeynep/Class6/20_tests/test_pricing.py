@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-import math
-import random
-from statistics import NormalDist, mean, variance
 from typing import Any, Callable, Iterable
 
 import pytest
 
 import pricing
+from draws import normal_draws
 
 
 PRICER_NAMES = ("price_call_mc", "price_call_mc_welford")
@@ -114,51 +112,6 @@ def test_black_scholes_running_case(settings: dict[str, Any]) -> None:
     assert actual == pytest.approx(settings["black_scholes_reference"], abs=1e-4)
 
 
-def test_normal_draws_repeat_for_same_seed(settings: dict[str, Any]) -> None:
-    # Rule: AlgorithmsFinance_Slides6-Lab.pdf, page 3.
-    first = list(pricing.normal_draws(1000, settings["random_seed"]))
-    second = list(pricing.normal_draws(1000, settings["random_seed"]))
-    assert first == second
-
-
-def test_normal_draws_reject_zero_uniform(monkeypatch: pytest.MonkeyPatch) -> None:
-    # Rule: AlgorithmsFinance_Slides6-Lab.pdf, page 2.
-    uniforms = iter((0.0, 0.5, 0.75))
-    calls = 0
-
-    def scripted_random(_generator: random.Random) -> float:
-        nonlocal calls
-        calls += 1
-        return next(uniforms)
-
-    monkeypatch.setattr(random.Random, "random", scripted_random)
-    draws = list(pricing.normal_draws(2, 0))
-    assert draws == pytest.approx((0.0, NormalDist().inv_cdf(0.75)), abs=1e-12)
-    assert calls == 3
-    assert all(math.isfinite(value) for value in draws)
-
-
-def test_normal_draw_distribution(settings: dict[str, Any]) -> None:
-    # Rule: AlgorithmsFinance_Slides6-Lab.pdf, page 3; tolerances: case matrix C13.
-    draws = list(
-        pricing.normal_draws(
-            settings["distribution_check_size"], settings["random_seed"]
-        )
-    )
-    assert abs(mean(draws)) <= settings["mean_tolerance"]
-    assert abs(variance(draws) - 1.0) <= settings["variance_tolerance"]
-    share = sum(value < settings["confidence_z"] for value in draws) / len(draws)
-    assert abs(share - settings["probability_1_96_reference"]) <= settings[
-        "probability_1_96_tolerance"
-    ]
-
-
-def test_grid_draws_use_midpoints_in_order() -> None:
-    # Rule: AlgorithmsFinance_Slides6-Lab.pdf, page 5.
-    expected = (NormalDist().inv_cdf(0.25), NormalDist().inv_cdf(0.75))
-    assert tuple(pricing.grid_draws(2)) == pytest.approx(expected, abs=1e-12)
-
-
 @pytest.mark.parametrize("pricer_name", PRICER_NAMES)
 def test_confidence_interval_coverage(
     pricer_name: str, settings: dict[str, Any]
@@ -166,7 +119,7 @@ def test_confidence_interval_coverage(
     # Rule: AlgorithmsFinance_Slides6-Lab.pdf, page 3.
     covered = 0
     for seed in range(settings["coverage_seed_start"], settings["coverage_seed_end"] + 1):
-        draws = pricing.normal_draws(settings["coverage_sample_size"], seed)
+        draws = normal_draws(settings["coverage_sample_size"], seed)
         estimate, standard_error = _price(pricer_name, settings, draws)
         radius = settings["confidence_z"] * standard_error
         if estimate - radius <= settings["black_scholes_reference"] <= estimate + radius:
