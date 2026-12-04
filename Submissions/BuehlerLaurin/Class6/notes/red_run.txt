@@ -1,0 +1,512 @@
+﻿py : EEEEEEEEEEEEEEEEEEEEEEE.EEEEEEEEEEEEEEE
+In Zeile:1 Zeichen:345
++ ... , INTERFACE.md; py -3 -m unittest discover -s tests -t . 2>&1 | Out-F ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (EEEEEEEEEEEEEEEEEEEEEEE.EEEEEEEEEEEEEEE:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+======================================================================
+ERROR: test_running_case (tests.test_mc.TestBlackScholes.test_running_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 86, in 
+test_running_case
+    self.assertLess(abs(mc.black_scholes_call(*RUN) - BS), 5e-5)
+                        ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 13, in 
+black_scholes_call
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_symmetric_and_count (tests.test_mc.TestGridDraws.test_symmetric_and_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 139, in 
+test_symmetric_and_count
+    z = list(mc.grid_draws(1001))
+             ~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 9, in grid_draws
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_values (tests.test_mc.TestGridDraws.test_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 136, in 
+test_values
+    self.assertEqual(list(mc.grid_draws(4)), [inv(0.125), inv(0.375), inv(0.625), inv(0.875)])
+                          ~~~~~~~~~~~~~^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 9, in grid_draws
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: setUpClass (tests.test_mc.TestNormalDraws)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 94, in 
+setUpClass
+    cls.z = list(mc.normal_draws(cls.N, 2026))
+                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 5, in normal_draws
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_any_iterable_single_pass (tests.test_mc.TestSums.test_any_iterable_single_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 54, in 
+test_any_iterable_single_pass
+    self.assertEqual(self.price(*RUN, iter(z)), self.price(*RUN, z))
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_coverage_200_seeds (tests.test_mc.TestSums.test_coverage_200_seeds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 66, in 
+test_coverage_200_seeds
+    est, se = self.price(*RUN, mc.normal_draws(1000, seed))
+                               ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 5, in normal_draws
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_fewer_than_two_draws_is_error (tests.test_mc.TestSums.test_fewer_than_two_draws_is_error) (m=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 37, in 
+test_fewer_than_two_draws_is_error
+    self.price(*RUN, draws)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_fewer_than_two_draws_is_error (tests.test_mc.TestSums.test_fewer_than_two_draws_is_error) (m=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 37, in 
+test_fewer_than_two_draws_is_error
+    self.price(*RUN, draws)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_huge_strike_gives_zero (tests.test_mc.TestSums.test_huge_strike_gives_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 30, in 
+test_huge_strike_gives_zero
+    est, se = self.price(100.0, 1e9, 0.04, 0.2, 1.0, mc.normal_draws(1000, 1))
+                                                     ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 5, in normal_draws
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_negative_rate_is_allowed (tests.test_mc.TestSums.test_negative_rate_is_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 49, in 
+test_negative_rate_is_allowed
+    est, se = self.price(100.0, 100.0, -0.01, 0.2, 1.0, [0.5, -1.0, 1.5])
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestSums.test_nonpositive_parameters_are_errors) 
+(param='S0', value=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestSums.test_nonpositive_parameters_are_errors) 
+(param='S0', value=-1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestSums.test_nonpositive_parameters_are_errors) 
+(param='K', value=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestSums.test_nonpositive_parameters_are_errors) 
+(param='K', value=-1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestSums.test_nonpositive_parameters_are_errors) 
+(param='sigma', value=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestSums.test_nonpositive_parameters_are_errors) 
+(param='sigma', value=-1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestSums.test_nonpositive_parameters_are_errors) 
+(param='T', value=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestSums.test_nonpositive_parameters_are_errors) 
+(param='T', value=-1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_same_seed_same_result (tests.test_mc.TestSums.test_same_seed_same_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 58, in 
+test_same_seed_same_result
+    a = self.price(*RUN, mc.normal_draws(2000, 42))
+                         ~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 5, in normal_draws
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_seven_zero_draws (tests.test_mc.TestSums.test_seven_zero_draws)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 24, in 
+test_seven_zero_draws
+    est, se = self.price(*RUN, [0.0] * 7)
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_slide_trace_five_draws (tests.test_mc.TestSums.test_slide_trace_five_draws)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 17, in 
+test_slide_trace_five_draws
+    est, se = self.price(*RUN, [0.5, -1.0, 1.5, 0.0, -0.5])
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 17, in 
+price_call_mc_sums
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_any_iterable_single_pass (tests.test_mc.TestWelford.test_any_iterable_single_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 54, in 
+test_any_iterable_single_pass
+    self.assertEqual(self.price(*RUN, iter(z)), self.price(*RUN, z))
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_coverage_200_seeds (tests.test_mc.TestWelford.test_coverage_200_seeds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 66, in 
+test_coverage_200_seeds
+    est, se = self.price(*RUN, mc.normal_draws(1000, seed))
+                               ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 5, in normal_draws
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_fewer_than_two_draws_is_error (tests.test_mc.TestWelford.test_fewer_than_two_draws_is_error) (m=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 37, in 
+test_fewer_than_two_draws_is_error
+    self.price(*RUN, draws)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_fewer_than_two_draws_is_error (tests.test_mc.TestWelford.test_fewer_than_two_draws_is_error) (m=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 37, in 
+test_fewer_than_two_draws_is_error
+    self.price(*RUN, draws)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_huge_strike_gives_zero (tests.test_mc.TestWelford.test_huge_strike_gives_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 30, in 
+test_huge_strike_gives_zero
+    est, se = self.price(100.0, 1e9, 0.04, 0.2, 1.0, mc.normal_draws(1000, 1))
+                                                     ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 5, in normal_draws
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_negative_rate_is_allowed (tests.test_mc.TestWelford.test_negative_rate_is_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 49, in 
+test_negative_rate_is_allowed
+    est, se = self.price(100.0, 100.0, -0.01, 0.2, 1.0, [0.5, -1.0, 1.5])
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestWelford.test_nonpositive_parameters_are_errors) 
+(param='S0', value=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestWelford.test_nonpositive_parameters_are_errors) 
+(param='S0', value=-1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestWelford.test_nonpositive_parameters_are_errors) 
+(param='K', value=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestWelford.test_nonpositive_parameters_are_errors) 
+(param='K', value=-1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestWelford.test_nonpositive_parameters_are_errors) 
+(param='sigma', value=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestWelford.test_nonpositive_parameters_are_errors) 
+(param='sigma', value=-1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestWelford.test_nonpositive_parameters_are_errors) 
+(param='T', value=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nonpositive_parameters_are_errors (tests.test_mc.TestWelford.test_nonpositive_parameters_are_errors) 
+(param='T', value=-1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 46, in 
+test_nonpositive_parameters_are_errors
+    self.price(*args, z)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_same_seed_same_result (tests.test_mc.TestWelford.test_same_seed_same_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 58, in 
+test_same_seed_same_result
+    a = self.price(*RUN, mc.normal_draws(2000, 42))
+                         ~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 5, in normal_draws
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_seven_zero_draws (tests.test_mc.TestWelford.test_seven_zero_draws)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 24, in 
+test_seven_zero_draws
+    est, se = self.price(*RUN, [0.0] * 7)
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_slide_trace_five_draws (tests.test_mc.TestWelford.test_slide_trace_five_draws)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\tests\test_mc.py", line 17, in 
+test_slide_trace_five_draws
+    est, se = self.price(*RUN, [0.5, -1.0, 1.5, 0.0, -0.5])
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laubu\dev\AIF-Lab\AlgorithmsFinance\Submissions\BuehlerLaurin\Class6\mc.py", line 21, in 
+price_call_mc_welford
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.027s
+
+FAILED (errors=38)
