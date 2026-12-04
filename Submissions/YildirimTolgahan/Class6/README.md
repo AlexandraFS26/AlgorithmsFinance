@@ -16,7 +16,7 @@ only adds non-negative terms. It also skips draws at or below the break-even z, 
 calling `exp`, and merges those zeros at the end with the formula for combining two groups.
 All shared tests pass on both versions. Version 1 fails two of the tests added with the revision:
 constant draws (standard error not 0 in 82 of 200 cases) and S0 = 1e6, K = 1, sigma = 1e-7 (standard
-error 0.003299 instead of 0.003267). I left version 1 as it is.
+error 0.003299 instead of 0.003267). Version 1 is not patched for these.
 
 ## Benchmark (seed 42, median of 3, Windows 11)
 
