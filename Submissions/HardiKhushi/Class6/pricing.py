@@ -26,7 +26,22 @@ def price_call_mc_sums(S0, K, r, sigma, T, draws):
 
 
 def price_call_mc(S0, K, r, sigma, T, draws):
-    raise NotImplementedError
+    if S0 <= 0 or K <= 0 or sigma <= 0 or T <= 0:
+        raise ValueError("S0, K, sigma and T must be positive")
+    drift = (r - 0.5 * sigma * sigma) * T
+    scale = sigma * sqrt(T)
+    discount = exp(-r * T)
+    m = 0
+    mean = M2 = 0.0
+    for z in draws:
+        y = discount * max(S0 * exp(drift + scale * z) - K, 0.0)
+        m += 1
+        delta = y - mean
+        mean += delta / m
+        M2 += delta * (y - mean)
+    if m < 2:
+        raise ValueError("at least two draws are required")
+    return mean, sqrt(M2 / (m * (m - 1)))
 
 
 def black_scholes_call(S0, K, r, sigma, T):

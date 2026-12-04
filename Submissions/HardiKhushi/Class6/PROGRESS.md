@@ -85,3 +85,37 @@
   The original Git index, branch head and merge files are byte-for-byte unchanged.
 - Next: add Welford and rerun the same tests against both completed
   implementations. Step 3 will require its own review and commit approval.
+
+## Step 3: Welford revision (4 December 2026)
+
+- Step 2 was committed as `9db39bd`. The user authorized Step 3 and approved
+  its local checkpoint commit on 4 December 2026. Scope: the Welford
+  implementation, stability test, and progress/AI records.
+- Implemented `price_call_mc` using Welford's running mean and M2 update.
+  The M2 update uses the new mean, and standard error is
+  sqrt(M2 / (m * (m - 1))). Fixed pricing terms remain outside the loop.
+  Both pricers use O(m) time and O(1) extra space.
+- Preserved the original sums implementation, Black-Scholes function, draw
+  generator, and all 12 original test methods and their tolerances.
+- Added one focused Welford stability test: three large, nearly equal
+  payoffs, with independent price and standard-error references calculated
+  using 60-digit Decimal arithmetic. Confirmed that the new test failed at
+  the placeholder before implementing the revision.
+- Ran `python3 -B -m unittest -v`: all 13 test methods passed. The common
+  original tests exercise both algorithms, including distribution and
+  coverage checks. There are no remaining pricing placeholders.
+- Stability example: S0=100000000, K=1, r=0.5, sigma=1, T=1 and
+  draws=(-1e-8, 0, 1e-8). Reference SE 0.3501806396568502;
+  Welford SE 0.3501806402635007; sums SE 0.5773502691896257.
+  The new regression checks Welford because resolving this cancellation is
+  the purpose of the revision; the original sums version is kept unchanged.
+- The five-draw Welford estimate is 10.084944717243625 with SE
+  6.921700601338105, matching the original expected answers.
+- Verification passed: Python syntax, Git whitespace checks, original
+  algorithm and test preservation, exact synchronization of both copies,
+  and scope restricted to four existing Class6 files. No files, folders,
+  dependencies or benchmark results were added; nothing was staged.
+  The original Git index, branch head and merge files remain byte-for-byte
+  unchanged. Step 3 was reviewed and approved for a local checkpoint.
+- Next: implement the midpoint grid and compare its errors with seed-42
+  random draws. Step 4 will receive its own review and commit approval.

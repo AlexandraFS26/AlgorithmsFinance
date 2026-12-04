@@ -27,3 +27,18 @@
   method's general cancellation limitation; Welford is the required revision.
 - The user approved the Step 2 local checkpoint commit on 4 December 2026.
   No benchmark measurements or upload are included.
+
+## Step 3 assistance
+
+- Implemented the prescribed Welford update, keeping the original sums
+  implementation unchanged. The update order and final sample-size factors
+  follow the lab formula; no per-draw helper calls or stored draw list were
+  introduced.
+- Added one numerical-stability regression with independently derived
+  60-digit Decimal reference values. All original tests and tolerances were
+  preserved. All 13 tests pass, including the new regression.
+- The sums stress-case error can remain large even when its variance is
+  positive; the earlier negative-to-zero clamp does not solve this issue.
+  Welford produced the accurate standard error for the demonstrated case.
+- The user approved the Step 3 local checkpoint commit on 4 December 2026.
+  No benchmark measurements or upload are included.

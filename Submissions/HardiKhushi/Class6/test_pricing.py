@@ -29,6 +29,13 @@ class PricingTests(unittest.TestCase):
                 # The sums version can retain tiny variance roundoff.
                 self.assertAlmostEqual(error, 0.0, delta=1e-7)
 
+    def test_welford_small_variation_large_payoffs(self):
+        # Independent 60-digit Decimal reference; allow float payoff roundoff.
+        estimate, error = price_call_mc(100_000_000, 1, 0.5, 1, 1,
+                                       (-1e-8, 0.0, 1e-8))
+        self.assertAlmostEqual(estimate, 60653065.364732685, delta=2e-8)
+        self.assertAlmostEqual(error, 0.3501806396568502, delta=1e-8)
+
     def test_large_strike(self):
         for pricer in PRICERS:
             with self.subTest(pricer=pricer.__name__):
