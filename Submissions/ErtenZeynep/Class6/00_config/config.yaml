@@ -2,3 +2,32 @@
 data_path: null
 task_path: AlgorithmsFinance_Slides6-Lab.pdf
 
+# Running-case market parameters from the task.
+spot: 100.0
+strike: 100.0
+risk_free_rate: 0.04
+volatility: 0.20
+maturity: 1.0
+black_scholes_reference: 9.9251
+
+# Reproducible synthetic draws and statistical checks.
+random_seed: 42
+distribution_check_size: 100000
+mean_tolerance: 0.01
+variance_tolerance: 0.02
+probability_1_96_reference: 0.975
+probability_1_96_tolerance: 0.0025
+confidence_z: 1.96
+coverage_sample_size: 1000
+coverage_seed_start: 1
+coverage_seed_end: 200
+coverage_minimum: 184
+coverage_maximum: 196
+
+# Required comparison and benchmark settings.
+grid_sizes: [10, 100, 1000, 10000, 100000]
+benchmark_sizes: [1000, 10000, 100000, 1000000]
+warmup_runs: 1
+timing_repeats: 3
+memory_measurement_size: 1000000
+

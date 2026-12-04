@@ -6,7 +6,7 @@ CONFIG_PATH="00_config/config.yaml"
 
 test -f "$CONFIG_PATH"
 
-echo "[10] Data and EDA - pending Stage 2"
+echo "[10] Data and EDA - no external data; synthetic configuration only"
 echo "[20] Tests - pending Stage 3"
 echo "[30] Pricing engine - pending Stage 4"
 echo "[40] Benchmark - pending Stage 4"
