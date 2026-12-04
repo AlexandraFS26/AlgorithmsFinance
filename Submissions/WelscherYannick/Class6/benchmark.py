@@ -4,7 +4,7 @@ import math
 import time
 import tracemalloc
 from pathlib import Path
-from statistics import median
+from statistics import linear_regression, median
 
 from mc import black_scholes_call, grid_draws, normal_draws, price_call_mc, price_call_mc_sums
 
@@ -22,7 +22,7 @@ HERE = Path(__file__).parent
 rows = []
 for m in MS:
     for version, (price, gen) in VERSIONS.items():
-        draws = list(gen(m))  # same list for sums and Welford: same seed
+        draws = list(gen(m))  # identical draws for sums and Welford: same seed
         runs = (
             lambda: list(gen(m)),
             lambda: price(*CASE, draws),
@@ -31,6 +31,7 @@ for m in MS:
         for phase, run in zip(PHASES, runs):
             run()  # warm-up
             for repeat in (1, 2, 3):
+                out = None  # free the previous result outside the timed window
                 t0 = time.perf_counter()
                 out = run()
                 seconds = time.perf_counter() - t0
@@ -53,6 +54,7 @@ bs = black_scholes_call(*CASE)
 print(f"Black-Scholes {bs:.6f}\n")
 print("| version | m | estimate | SE | abs(C - 9.9251) | abs(C - BS) | rate | sqrt(m) SE | draws s | estimation s | total s | total s/path |")
 print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+errors = {}
 for version in VERSIONS:
     prev = None
     for m in MS:
@@ -62,8 +64,13 @@ for version in VERSIONS:
         err = abs(est - bs)
         rate = f"{math.log10(prev / err):.2f}" if prev else ""  # slope of log error per decade of m
         prev = err
+        errors.setdefault(version, []).append(err)
         print(f"| {version} | {m:,} | {est:.6f} | {se:.6f} | {abs(est - 9.9251):.2e} | {err:.2e} | {rate} | {math.sqrt(m) * se:.3f} "
               f"| {med['draws']:.2e} | {med['estimation']:.2e} | {med['total']:.2e} | {med['total'] / m:.2e} |")
+print()
+for version, errs in errors.items():  # least-squares fit over the grid study, m = 10..1e5
+    fit = linear_regression([math.log10(m) for m in MS[:5]], [math.log10(e) for e in errs[:5]])
+    print(f"{version}: slope of log10 abs(C - BS) on log10 m = {fit.slope:.2f}")
 print()
 for row in memory:
     print(f"peak traced bytes, m = 1e6, {row[3]}: {row[4]:,}")

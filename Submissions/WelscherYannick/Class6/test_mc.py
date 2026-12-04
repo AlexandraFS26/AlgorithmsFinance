@@ -115,6 +115,16 @@ class TestAddedAfterRevision(unittest.TestCase):
         self.assertAlmostEqual(hi, 0.6745, delta=1e-4)
         self.assertEqual(list(mc.grid_draws(5))[2], 0.0)
 
+    def test_away_from_running_case(self):
+        # The running case has T = 1 and S0 = K, which hides a missing T or a swapped S0, K.
+        # Hull, Options, Futures and Other Derivatives: S0 = 42, K = 40, r = 0.1, sigma = 0.2, T = 0.5 gives 4.76.
+        case = (42.0, 40.0, 0.1, 0.2, 0.5)
+        self.assertAlmostEqual(mc.black_scholes_call(*case), 4.76, delta=0.005)
+        for price in PRICERS:
+            with self.subTest(price.__name__):
+                est, se = price(*case, mc.normal_draws(10**5, 1))
+                self.assertLess(abs(est - 4.76), 4 * se)  # 4 SE as for the draws; 4.76 is off by < 0.001
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,3 +1,3 @@
 version,m,seed,input,peak_traced_bytes
 Welford,1000000,42,streamed,3468
-Welford,1000000,42,stored,32450128
+Welford,1000000,42,stored,32450176
