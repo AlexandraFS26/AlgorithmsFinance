@@ -29,3 +29,8 @@ Raw data: `results.csv`. Not done: tracemalloc memory comparison (optional).
 ## AI record
 Used Claude for explanations, the test file, pricer, and benchmark drafts. Accepted: ...
 Corrected/rejected: ... (fill in honestly)
+## AI record
+Used Claude (Anthropic) throughout the lab.
+- Accepted: explanations of the task, test file, pricer (sums and Welford), benchmark script, README draft.
+- Checked: ran all tests myself (8/8 pass) and the benchmark on my machine; numbers in this README are from my run.
+- Corrected/rejected: <write anything you changed, or "nothing rejected">.
