@@ -8,6 +8,7 @@ import mc
 
 P = (100, 100, 0.04, 0.2, 1)
 BOTH = (mc.price_call_mc_sums, mc.price_call_mc)
+REVISED = BOTH[1:]
 NAN = float("nan")
 
 
@@ -49,6 +50,8 @@ class Pricers(unittest.TestCase):
                         args[i] = bad
                         self.assertRaises(ValueError, f, *args, [0.1, 0.2])
                 self.assertRaises(ValueError, f, 100, 100, 0.04, 0, 1, Untouchable())
+                self.assertTrue(all(math.isnan(x) for x in f(*P, [0.1, NAN, 0.3])))   # not a zero payoff
+                self.assertEqual(f(100, 100, 0, 40, 1, [0.1, 0.2]), (0.0, 0.0))       # a underflows to 0
 
     def test_oracle(self):
         rng = random.Random(6)
@@ -80,20 +83,23 @@ class NewCases(unittest.TestCase):          # added with the revision; the sums 
         rng = random.Random(1)
         for _ in range(200):
             draws = [rng.uniform(-2, 2)] * rng.randint(2, 50)
-            self.assertEqual(mc.price_call_mc(rng.uniform(1, 1e6), 100, 0.04, 0.2, 1, draws)[1], 0.0)
+            for f in REVISED:
+                self.assertEqual(f(rng.uniform(1, 1e6), 100, 0.04, 0.2, 1, draws)[1], 0.0)
 
     def test_small_variance(self):
         z = list(mc.normal_draws(1000, 7))
         ref = 1e6 * 1e-7 * statistics.stdev(z) / math.sqrt(1000)     # payoff is linear in z to 1e-7
-        self.assertAlmostEqual(mc.price_call_mc(1e6, 1, 0, 1e-7, 1, z)[1], ref, delta=1e-6)
+        for f in REVISED:
+            self.assertAlmostEqual(f(1e6, 1, 0, 1e-7, 1, z)[1], ref, delta=1e-8)
 
     def test_scale(self):
         z = list(mc.normal_draws(1000, 5))
-        est, se = mc.price_call_mc(*P, z)
-        for c in (1e-100, 1e-6, 1e6, 1e100):
-            got = mc.price_call_mc(100 * c, 100 * c, 0.04, 0.2, 1, z)
-            self.assertTrue(math.isclose(got[0], est * c, rel_tol=1e-12))
-            self.assertTrue(math.isclose(got[1], se * c, rel_tol=1e-12))
+        for f in REVISED:
+            est, se = f(*P, z)
+            for c in (1e-100, 1e-6, 1e6, 1e100):
+                got = f(100 * c, 100 * c, 0.04, 0.2, 1, z)
+                self.assertTrue(math.isclose(got[0], est * c, rel_tol=1e-12))
+                self.assertTrue(math.isclose(got[1], se * c, rel_tol=1e-12))
 
 
 class Draws(unittest.TestCase):
