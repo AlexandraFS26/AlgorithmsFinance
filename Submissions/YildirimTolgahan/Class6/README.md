@@ -44,7 +44,8 @@ Against the rounded 9.9251 the last grid error is 8.2e-5, because the rounding o
 
 ## AI record
 
-Written with Claude Code from a handout I prepared. Accepted: skipping zero payoffs in version 2,
+Code, tests and benchmark were written with Claude Code; a planning handout, also generated with
+Claude, served as guidance. Accepted: skipping zero payoffs in version 2,
 the exact-reference test over 300 random parameter sets. Corrected: the handout's timings (0.074 s
 at m = 1e6) did not reproduce on my machine; the table shows my own run. Rejected: patching version 1
 beyond the clamp. Nothing is unfinished.
