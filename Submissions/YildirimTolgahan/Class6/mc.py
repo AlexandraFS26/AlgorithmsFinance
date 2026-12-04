@@ -54,10 +54,11 @@ def price_call_mc(S0, K, r, sigma, T, draws):
     m, k, mean, M = 0, 0, 0.0, 0.0
     while block := list(islice(draws, 4096)):
         m += len(block)
-        e = [exp(b * z) for z in block if not z <= zs]          # "not <=" lets a NaN draw through
-        if e:
-            n, p = len(e), e[0]
-            w = [x - p for x in e]                              # small numbers: no cancellation below
+        q = next((z for z in block if not z <= zs), None)       # first draw that pays; NaN counts
+        if q is not None:
+            p = exp(b * q)                                      # w is small: no cancellation below
+            w = [exp(b * z) - p for z in block if not z <= zs]
+            n = len(w)
             s = sum(w)
             g = a * (p + s / n) - K - mean                      # block mean minus running mean
             M += a * a * (sumprod(w, w) - s * s / n) + k * n / (k + n) * g * g
