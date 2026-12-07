@@ -4,6 +4,7 @@ Source: AlgorithmsFinance_Slides6.pdf, slide 29 "One complete execution".
 VaR = A[k], ES = mean(A[k+1..m]) with k = ceil(alpha * m), one-based sorted order.
 """
 
+import math
 import random
 
 DUPLICATE_VALUES = (-40.0, -10.0, 0.0, 10.0, 40.0)
@@ -31,9 +32,55 @@ def duplicate_losses(m: int, seed: int) -> list[float]:
     return random.Random(seed).choices(DUPLICATE_VALUES, k=m)
 
 
+def _check(losses, alpha, seed):
+    """Input checks of the task; returns k = ceil(alpha * m) (one-based)."""
+    _check_seed(seed)
+    m = len(losses)
+    if m < 2:
+        raise ValueError("need at least 2 losses")
+    if not (math.isfinite(alpha) and 0.0 < alpha < 1.0):
+        raise ValueError("alpha must be finite and strictly between 0 and 1")
+    # set(map(...)) and all(map(...)) loop in C; ints and bools are not floats.
+    if set(map(type, losses)) != {float} or not all(map(math.isfinite, losses)):
+        raise ValueError("every loss must be a finite float")
+    k = math.ceil(alpha * m)
+    if k >= m:
+        raise ValueError("no losses after position k: ES undefined")
+    return k
+
+
 def estimate_var_es_v1(losses: list[float], alpha: float, seed: int) -> tuple[float, float]:
-    """Version 1: randomized selection with a two-way partition."""
-    raise NotImplementedError
+    """Version 1: randomized selection with a two-way (Hoare) partition on a copy.
+
+    Each round splits a[lo..hi] around a random pivot p into a part <= p and a part >= p
+    and keeps only the part holding position k; afterwards a[k:] holds exactly A[k+1..m].
+    Cost: Theta(m) expected time, Theta(m) extra space (the copy); loop, no recursion.
+    """
+    k = _check(losses, alpha, seed)
+    a = list(losses)                 # never touch the caller's list
+    randint = random.Random(seed).randint
+    t = k - 1                        # zero-based position of A[k]
+    lo, hi = 0, len(a) - 1
+    while lo < hi:
+        p = a[randint(lo, hi)]
+        i, j = lo, hi
+        while i <= j:
+            while a[i] < p:
+                i += 1
+            while a[j] > p:
+                j -= 1
+            if i <= j:
+                a[i], a[j] = a[j], a[i]
+                i += 1
+                j -= 1
+        # now a[lo..j] <= p, a[j+1..i-1] == p, a[i..hi] >= p
+        if t <= j:
+            hi = j
+        elif t >= i:
+            lo = i
+        else:
+            break                    # t lies in the block equal to p
+    return a[t], math.fsum(a[k:]) / (len(a) - k)
 
 
 def estimate_var_es_v2(losses: list[float], alpha: float, seed: int) -> tuple[float, float]:
