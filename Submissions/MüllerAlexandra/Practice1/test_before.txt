@@ -1,0 +1,490 @@
+test_input_preserved (test_practice1.TestEstimators.test_input_preserved) ... 
+  test_input_preserved (test_practice1.TestEstimators.test_input_preserved) [estimate_var_es_v1] ... ERROR
+  test_input_preserved (test_practice1.TestEstimators.test_input_preserved) [estimate_var_es_v2] ... ERROR
+test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) ... 
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[], alpha=0.8, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[1.0], alpha=0.8, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=0.0, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=1.0, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=nan, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=inf, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[1.0, nan], alpha=0.5, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[1.0, inf], alpha=0.5, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[1, 2.0], alpha=0.5, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=0.8, seed=True) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=0.8, seed=1.5) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[1.0, 2.0], alpha=0.9, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[], alpha=0.8, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[1.0], alpha=0.8, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=0.0, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=1.0, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=nan, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=inf, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[1.0, nan], alpha=0.5, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[1.0, inf], alpha=0.5, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[1, 2.0], alpha=0.5, seed=42) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=0.8, seed=True) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=0.8, seed=1.5) ... ERROR
+  test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[1.0, 2.0], alpha=0.9, seed=42) ... ERROR
+test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) ... 
+  test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v1] (case='running case') ... ERROR
+  test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v1] (case='four losses') ... ERROR
+  test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v1] (case='duplicate-heavy tail') ... ERROR
+  test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v1] (case='all equal') ... ERROR
+  test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v2] (case='running case') ... ERROR
+  test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v2] (case='four losses') ... ERROR
+  test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v2] (case='duplicate-heavy tail') ... ERROR
+  test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v2] (case='all equal') ... ERROR
+test_reproducible (test_practice1.TestEstimators.test_reproducible) ... 
+  test_reproducible (test_practice1.TestEstimators.test_reproducible) [estimate_var_es_v1] ... ERROR
+  test_reproducible (test_practice1.TestEstimators.test_reproducible) [estimate_var_es_v2] ... ERROR
+test_versions_agree (test_practice1.TestEstimators.test_versions_agree) ... 
+  test_versions_agree (test_practice1.TestEstimators.test_versions_agree) (case='running case') ... ERROR
+  test_versions_agree (test_practice1.TestEstimators.test_versions_agree) (case='four losses') ... ERROR
+  test_versions_agree (test_practice1.TestEstimators.test_versions_agree) (case='duplicate-heavy tail') ... ERROR
+  test_versions_agree (test_practice1.TestEstimators.test_versions_agree) (case='all equal') ... ERROR
+test_duplicates_deterministic_and_repeated (test_practice1.TestGenerators.test_duplicates_deterministic_and_repeated) ... ok
+test_invalid_generator_inputs_raise (test_practice1.TestGenerators.test_invalid_generator_inputs_raise) ... ok
+test_synthetic_deterministic (test_practice1.TestGenerators.test_synthetic_deterministic) ... ok
+test_zero_length (test_practice1.TestGenerators.test_zero_length) ... ok
+
+======================================================================
+ERROR: test_input_preserved (test_practice1.TestEstimators.test_input_preserved) [estimate_var_es_v1]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 42, in test_input_preserved
+    f(losses, 0.8, 42)
+    ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_input_preserved (test_practice1.TestEstimators.test_input_preserved) [estimate_var_es_v2]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 42, in test_input_preserved
+    f(losses, 0.8, 42)
+    ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[], alpha=0.8, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[1.0], alpha=0.8, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=0.0, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=1.0, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=nan, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=inf, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[1.0, nan], alpha=0.5, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[1.0, inf], alpha=0.5, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[1, 2.0], alpha=0.5, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=0.8, seed=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[-12.0, 35.0, 8.0], alpha=0.8, seed=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v1] (losses=[1.0, 2.0], alpha=0.9, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[], alpha=0.8, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[1.0], alpha=0.8, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=0.0, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=1.0, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=nan, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=inf, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[1.0, nan], alpha=0.5, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[1.0, inf], alpha=0.5, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[1, 2.0], alpha=0.5, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=0.8, seed=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[-12.0, 35.0, 8.0], alpha=0.8, seed=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) [estimate_var_es_v2] (losses=[1.0, 2.0], alpha=0.9, seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 77, in test_invalid_inputs_raise
+    f(losses, alpha, seed)
+    ~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v1] (case='running case')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 34, in test_numeric_cases
+    got_var, got_es = f(list(losses), alpha, 42)
+                      ~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v1] (case='four losses')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 34, in test_numeric_cases
+    got_var, got_es = f(list(losses), alpha, 42)
+                      ~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v1] (case='duplicate-heavy tail')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 34, in test_numeric_cases
+    got_var, got_es = f(list(losses), alpha, 42)
+                      ~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v1] (case='all equal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 34, in test_numeric_cases
+    got_var, got_es = f(list(losses), alpha, 42)
+                      ~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v2] (case='running case')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 34, in test_numeric_cases
+    got_var, got_es = f(list(losses), alpha, 42)
+                      ~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v2] (case='four losses')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 34, in test_numeric_cases
+    got_var, got_es = f(list(losses), alpha, 42)
+                      ~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v2] (case='duplicate-heavy tail')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 34, in test_numeric_cases
+    got_var, got_es = f(list(losses), alpha, 42)
+                      ~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) [estimate_var_es_v2] (case='all equal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 34, in test_numeric_cases
+    got_var, got_es = f(list(losses), alpha, 42)
+                      ~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_reproducible (test_practice1.TestEstimators.test_reproducible) [estimate_var_es_v1]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 48, in test_reproducible
+    self.assertEqual(f(list(CASE), 0.8, 7), f(list(CASE), 0.8, 7))
+                     ~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_reproducible (test_practice1.TestEstimators.test_reproducible) [estimate_var_es_v2]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 48, in test_reproducible
+    self.assertEqual(f(list(CASE), 0.8, 7), f(list(CASE), 0.8, 7))
+                     ~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 41, in estimate_var_es_v2
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_versions_agree (test_practice1.TestEstimators.test_versions_agree) (case='running case')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 53, in test_versions_agree
+    v1 = estimate_var_es_v1(list(losses), alpha, 42)
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_versions_agree (test_practice1.TestEstimators.test_versions_agree) (case='four losses')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 53, in test_versions_agree
+    v1 = estimate_var_es_v1(list(losses), alpha, 42)
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_versions_agree (test_practice1.TestEstimators.test_versions_agree) (case='duplicate-heavy tail')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 53, in test_versions_agree
+    v1 = estimate_var_es_v1(list(losses), alpha, 42)
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_versions_agree (test_practice1.TestEstimators.test_versions_agree) (case='all equal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\test_practice1.py", line 53, in test_versions_agree
+    v1 = estimate_var_es_v1(list(losses), alpha, 42)
+  File "C:\Users\Acer\Documents\Algorithms\AlgorithmsFinance\Submissions\MüllerAlexandra\Practice1\practice1.py", line 36, in estimate_var_es_v1
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.046s
+
+FAILED (errors=40)
