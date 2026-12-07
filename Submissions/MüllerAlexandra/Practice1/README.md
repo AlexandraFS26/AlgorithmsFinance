@@ -17,7 +17,7 @@ Definition: k = ceil(alpha·m), one-based; VaR = A[k], ES = mean(A[k+1..m]) (A[k
 Decisions where the task is silent: if k = m the ES tail is empty, so both estimators raise
 `ValueError`; losses must be of type `float` (ints are rejected); the benchmark uses alpha = 0.8.
 `ceil(alpha·m)` is computed in floating point as the task writes it, so an alpha·m that should be
-an integer but rounds up (e.g. 0.7·10 = 7.000000000000001) gives k one too large.
+an integer but rounds up (e.g. 0.55·100 = 55.00000000000001, so k = 56) gives k one too large.
 
 ## Hand trace (running case, alpha = 0.8)
 
@@ -69,7 +69,7 @@ lists in every round while v1 works in place.
 | duplicates | 100,000 | 0.0189 | 0.0070 | 0.37 | 0.0063 | 40 | 40 | yes |
 | duplicates | 1,000,000 | 0.2719 | 0.1881 | 0.69 | 0.1719 | 10 | 39.9067 | yes |
 
-Estimation time grows roughly in proportion to m (v1 normal: 200–340 ns per loss from 10³ to 10⁶),
+Estimation time grows roughly in proportion to m (v1 normal: 199–338 ns per loss from 10³ to 10⁶),
 consistent with Θ(m) expected time. Normal data check: for N(0, 20), the theoretical values are
 VaR = 20·0.8416 = 16.83 and ES = 20·φ(0.8416)/0.2 = 28.00; the m = 10⁶ result is 16.83 / 27.96.
 Small sizes are noisy (three repeats, one machine), so only the m ≥ 10⁵ ratios are reliable.
