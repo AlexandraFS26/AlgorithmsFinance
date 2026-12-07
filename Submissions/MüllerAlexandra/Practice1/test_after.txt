@@ -1,0 +1,14 @@
+test_input_preserved (test_practice1.TestEstimators.test_input_preserved) ... ok
+test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) ... ok
+test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) ... ok
+test_reproducible (test_practice1.TestEstimators.test_reproducible) ... ok
+test_versions_agree (test_practice1.TestEstimators.test_versions_agree) ... ok
+test_duplicates_deterministic_and_repeated (test_practice1.TestGenerators.test_duplicates_deterministic_and_repeated) ... ok
+test_invalid_generator_inputs_raise (test_practice1.TestGenerators.test_invalid_generator_inputs_raise) ... ok
+test_synthetic_deterministic (test_practice1.TestGenerators.test_synthetic_deterministic) ... ok
+test_zero_length (test_practice1.TestGenerators.test_zero_length) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK

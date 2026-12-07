@@ -6,6 +6,7 @@ VaR = A[k], ES = mean(A[k+1..m]) with k = ceil(alpha * m), one-based sorted orde
 
 import math
 import random
+from itertools import chain
 
 DUPLICATE_VALUES = (-40.0, -10.0, 0.0, 10.0, 40.0)
 
@@ -84,5 +85,34 @@ def estimate_var_es_v1(losses: list[float], alpha: float, seed: int) -> tuple[fl
 
 
 def estimate_var_es_v2(losses: list[float], alpha: float, seed: int) -> tuple[float, float]:
-    """Version 2: randomized selection with a three-way partition."""
-    raise NotImplementedError
+    """Version 2: randomized selection with a three-way partition (< p, == p, > p).
+
+    Values equal to the pivot form one block that is never revisited: if position k falls
+    in it, selection stops at once, so duplicate-heavy data needs only a few rounds.
+    Partitions are new lists built by comprehensions (the caller's list is only read);
+    the "< p" list is built only when A[k] is not above p, so many rounds need one pass.
+    Discarded upper parts are kept so ES sums exactly A[k+1..m].
+    Cost: Theta(m) expected time, Theta(m) extra space; loop, no recursion.
+    """
+    k = _check(losses, alpha, seed)
+    m = len(losses)
+    choice = random.Random(seed).choice
+    a, t = losses, k - 1             # t: zero-based position of A[k] within a
+    upper = []                       # discarded parts, all above the final VaR
+    while True:
+        p = choice(a)
+        gt = [x for x in a if x > p]
+        n_le = len(a) - len(gt)      # elements < p or == p
+        if t >= n_le:                # A[k] > p: the "< p" list is not needed
+            t -= n_le
+            a = gt
+            continue
+        lt = [x for x in a if x < p]
+        if t < len(lt):
+            upper.append(gt)
+            upper.append([p] * (n_le - len(lt)))
+            a = lt
+        else:                        # A[k] == p: done
+            upper.append([p] * (n_le - t - 1))   # equal copies after position k
+            upper.append(gt)
+            return p, math.fsum(chain.from_iterable(upper)) / (m - k)
