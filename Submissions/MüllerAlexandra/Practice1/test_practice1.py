@@ -77,6 +77,36 @@ class TestEstimators(unittest.TestCase):
                         f(losses, alpha, seed)
 
 
+def sorted_reference(losses, alpha):
+    """Independent of both estimators: full sort, then the task's definition."""
+    s = sorted(losses)
+    m, k = len(s), math.ceil(alpha * len(s))
+    return s[k - 1], math.fsum(s[k:]) / (m - k)
+
+
+class TestDuplicateHeavy(unittest.TestCase):
+    # Added in step 4. 100,000 losses from only five values: every order statistic
+    # is repeated about 20,000 times, so A[k] has many equal neighbours after position k.
+    def test_duplicates_100k_seed_42(self):
+        losses = duplicate_losses(100_000, 42)
+        expected = sorted_reference(losses, 0.8)
+        results = [f(losses, 0.8, 42) for f in VERSIONS]
+        for f, (var, es) in zip(VERSIONS, results):
+            with self.subTest(f.__name__):
+                self.assertAlmostEqual(var, expected[0], delta=TOL)
+                self.assertAlmostEqual(es, expected[1], delta=TOL)
+        self.assertEqual(results[0], results[1])   # same multiset, fsum: identical
+
+    def test_normal_10k_against_sorted(self):
+        losses = synthetic_losses(10_000, 42)
+        expected = sorted_reference(losses, 0.8)
+        for f in VERSIONS:
+            with self.subTest(f.__name__):
+                var, es = f(losses, 0.8, 42)
+                self.assertAlmostEqual(var, expected[0], delta=TOL)
+                self.assertAlmostEqual(es, expected[1], delta=TOL)
+
+
 class TestGenerators(unittest.TestCase):
     def test_invalid_generator_inputs_raise(self):
         for gen in (synthetic_losses, duplicate_losses):

@@ -1,3 +1,5 @@
+test_duplicates_100k_seed_42 (test_practice1.TestDuplicateHeavy.test_duplicates_100k_seed_42) ... ok
+test_normal_10k_against_sorted (test_practice1.TestDuplicateHeavy.test_normal_10k_against_sorted) ... ok
 test_input_preserved (test_practice1.TestEstimators.test_input_preserved) ... ok
 test_invalid_inputs_raise (test_practice1.TestEstimators.test_invalid_inputs_raise) ... ok
 test_numeric_cases (test_practice1.TestEstimators.test_numeric_cases) ... ok
@@ -9,6 +11,6 @@ test_synthetic_deterministic (test_practice1.TestGenerators.test_synthetic_deter
 test_zero_length (test_practice1.TestGenerators.test_zero_length) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.002s
+Ran 11 tests in 0.050s
 
 OK
