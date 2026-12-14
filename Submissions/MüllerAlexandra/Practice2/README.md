@@ -5,8 +5,8 @@ worked out" (pseudocode on slides 9 and 11). Python standard library only; run w
 on my Windows laptop.
 
 ```
-py -m unittest -v test_practice2     # 15 tests, all pass
-py benchmark.py                      # writes results.csv (about 1.5 minutes)
+py -m unittest -v test_practice2     # 16 tests, all pass
+py benchmark.py                      # writes results.csv
 ```
 
 Files: `practice2.py` (`synthetic_values`, `randomized_quicksort_v1`, `randomized_quicksort_v2`),
@@ -47,8 +47,8 @@ v1's for-loop.
 
 ## Scenario ordering (m = 100,000, seed 42, duplicates)
 
-v1 makes 1,000,252,541 comparisons, v2 260,309; the two sorted lists are identical (checked
-in `benchmark.py`). With five possible values, every v2 partition finishes all keys equal to its
+v1 makes 1,000,252,541 comparisons, v2 260,309; the two sorted lists are identical (unit
+test `test_scenario_ordering_identical`; also printed by `benchmark.py`). With five possible values, every v2 partition finishes all keys equal to its
 pivot, so a key takes part in at most five partitions: at most 5m comparisons (measured 2.6m). In
 v1 each group of about m/5 equal keys loses only one key per partition, about (m/5)²/2 comparisons
 per group, m²/10 = 10⁹ in total.

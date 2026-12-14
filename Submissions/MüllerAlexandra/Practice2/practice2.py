@@ -10,13 +10,13 @@ import random
 DUPLICATE_VALUES = (-2.0, -1.0, 0.0, 1.0, 2.0)
 
 
-def synthetic_values(m, seed, duplicates):
+def synthetic_values(m: int, seed: int, duplicates: bool) -> list[float]:
     """m seeded scenario values: uniform on [-1e6, 1e6], or m picks from DUPLICATE_VALUES.
 
     random.Random(seed) is a private generator: same arguments, same list.
     """
-    if m < 0:
-        raise ValueError("m must be >= 0")
+    if type(m) is not int or m < 0:
+        raise ValueError("m must be a non-boolean int >= 0")
     if type(seed) is not int:   # rejects bool too (type(True) is bool)
         raise ValueError("seed must be a non-boolean int")
     if type(duplicates) is not bool:
@@ -35,7 +35,7 @@ def _check(values, seed):
         raise ValueError("values must be finite floats")
 
 
-def randomized_quicksort_v1(values, seed):
+def randomized_quicksort_v1(values: list[float], seed: int) -> tuple[list[float], int]:
     """Version 1: slide RandomizedQuickSort with the two-way RandomPartition (Slides4, slides 9-11).
 
     Sorts a copy, so the caller's list is unchanged. An explicit stack replaces the recursion,
@@ -69,7 +69,7 @@ def randomized_quicksort_v1(values, seed):
     return a, comparisons
 
 
-def randomized_quicksort_v2(values, seed):
+def randomized_quicksort_v2(values: list[float], seed: int) -> tuple[list[float], int]:
     """Version 2 (the revision): randomized three-way partition (Dijkstra's Dutch flag), in place.
 
     One scan puts keys < p left, = p in the middle and > p right; the middle block is final

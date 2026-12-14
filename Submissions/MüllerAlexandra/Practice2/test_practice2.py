@@ -102,6 +102,15 @@ class TestSorters(unittest.TestCase):
                     with self.subTest(f.__name__, duplicates=duplicates, seed=seed):
                         self.assertEqual(f(data, seed)[0], sorted(data))
 
+    def test_scenario_ordering_identical(self):
+        # Further task part: m = 100,000, seed 42, duplicate-heavy; both versions sort copies of the
+        # same list and must return the identical list (sorted() as independent reference).
+        data = synthetic_values(100_000, 42, True)
+        out1 = randomized_quicksort_v1(data, 42)[0]
+        out2 = randomized_quicksort_v2(data, 42)[0]
+        self.assertEqual(out1, out2)
+        self.assertEqual(out2, sorted(data))
+
     def test_invalid_inputs_raise(self):
         bad = [
             ([1.0, math.nan], SEED),
@@ -121,7 +130,8 @@ class TestSorters(unittest.TestCase):
 
 class TestSyntheticValues(unittest.TestCase):
     def test_invalid_inputs_raise(self):
-        for args in [(-1, SEED, True), (4, False, True), (4, SEED, 1), (4, 1.5, True)]:
+        for args in [(-1, SEED, True), (4, False, True), (4, SEED, 1), (4, 1.5, True),
+                     (2.5, SEED, True), (True, SEED, True)]:
             with self.subTest(args=args):
                 with self.assertRaises(ValueError):
                     synthetic_values(*args)

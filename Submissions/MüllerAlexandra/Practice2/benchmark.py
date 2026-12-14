@@ -1,6 +1,6 @@
 """Runtime of both sorters on normal and duplicate-heavy data. Writes results.csv.
 
-Run: py benchmark.py   (a few minutes; v1 on duplicates is Theta(m^2))
+Run: py benchmark.py   (v1 on duplicates is Theta(m^2), so m = 10^5 takes the longest)
 Seed 42 for data and pivots. Per (dataset, m) one list is generated outside timing and the
 same list is sorted by v1 and v2; one unrecorded warm-up, then 3 recorded repeats with the
 versions alternating. `generate` times only synthetic_values, `sort` only the sorter.
