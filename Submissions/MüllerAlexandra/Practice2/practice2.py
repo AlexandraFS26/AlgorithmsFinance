@@ -70,5 +70,42 @@ def randomized_quicksort_v1(values, seed):
 
 
 def randomized_quicksort_v2(values, seed):
-    """Version 2: three-way partition (< p, = p, > p)."""
-    raise NotImplementedError
+    """Version 2 (the revision): randomized three-way partition (Dijkstra's Dutch flag), in place.
+
+    One scan puts keys < p left, = p in the middle and > p right; the middle block is final
+    and never compared again, so a run of g equal keys costs g - 1 comparisons instead of
+    g(g - 1)/2. Each key is classified once per partition (one three-way comparison, s - 1 per
+    part of s keys); parts with fewer than two keys are not pushed. Expected Theta(m log m) on
+    distinct keys, Theta(m) with a fixed number of distinct values; Theta(m) extra space.
+    """
+    _check(values, seed)
+    a = list(values)
+    rng = random.Random(seed)
+    comparisons = 0
+    stack = [(0, len(a) - 1)] if len(a) > 1 else []
+    while stack:
+        lo, hi = stack.pop()
+        k = rng.randint(lo, hi)
+        p = a[k]
+        a[k] = a[lo]
+        a[lo] = p
+        lt, i, gt = lo, lo + 1, hi           # a[lo:lt] < p, a[lt:i] = p, a[gt+1:hi+1] > p
+        while i <= gt:
+            x = a[i]
+            if x < p:
+                a[i] = a[lt]
+                a[lt] = x
+                lt += 1
+                i += 1
+            elif x > p:
+                a[i] = a[gt]
+                a[gt] = x
+                gt -= 1
+            else:
+                i += 1
+        comparisons += hi - lo
+        if gt + 1 < hi:                      # right part waits; left part is sorted first
+            stack.append((gt + 1, hi))
+        if lo < lt - 1:
+            stack.append((lo, lt - 1))
+    return a, comparisons
