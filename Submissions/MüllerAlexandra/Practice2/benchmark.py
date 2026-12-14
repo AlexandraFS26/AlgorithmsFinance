@@ -1,21 +1,23 @@
-"""Runtime (and accuracy) of both versions. Writes results.csv; prints medians.
+"""Runtime of both sorters on normal and duplicate-heavy data. Writes results.csv.
 
-Run: py benchmark.py
-Timing rules: time.perf_counter, one warm-up, REPEATS repeats with the versions alternating
-in one process, every repeat saved, median reported; data generation (outside its own phase),
-tests, printing and file writing are not timed.
+Run: py benchmark.py   (a few minutes; v1 on duplicates is Theta(m^2))
+Seed 42 for data and pivots. Per (dataset, m) one list is generated outside timing and the
+same list is sorted by v1 and v2; one unrecorded warm-up, then 3 recorded repeats with the
+versions alternating. `generate` times only synthetic_values, `sort` only the sorter.
 """
 
 import csv
 import statistics
 import time
-import tracemalloc
 
-from algo import algo_v1, algo_v2, make_data
+from practice2 import randomized_quicksort_v1, randomized_quicksort_v2, synthetic_values
 
-SIZES = (10**3, 10**4, 10**5, 10**6)   # EXAM: the sizes the task prescribes
-SEED, REPEATS = 42, 3                  # EXAM: as prescribed
-VERSIONS = {"v1": algo_v1, "v2": algo_v2}
+SIZES = (1_000, 10_000, 100_000, 1_000_000)
+SEED, REPEATS = 42, 3
+DATASETS = {"normal": False, "duplicates": True}
+VERSIONS = {"v1": randomized_quicksort_v1, "v2": randomized_quicksort_v2}
+# v1 on 5 values makes about m^2/10 comparisons: 1e11 at m = 1e6 (hours per sort), not run.
+SKIP = {("duplicates", "v1", 1_000_000)}
 
 
 def timed(f):
@@ -26,37 +28,40 @@ def timed(f):
 
 def main():
     rows = []
-    for n in SIZES:
-        data = make_data(n, SEED)          # same data for both versions, built outside timing
-        gen = lambda: make_data(n, SEED)   # EXAM: add/rename phases as the task asks
-        gen()                              # warm-up
-        for rep in range(REPEATS):
-            sec, _ = timed(gen)
-            rows.append(["data", n, SEED, rep, "generate", sec, ""])
-        for algo in VERSIONS.values():
-            algo(data)                     # warm-up
-        for rep in range(REPEATS):         # alternate v1, v2, v1, v2, ...: drift hits both equally
-            for name, algo in VERSIONS.items():
-                sec, out = timed(lambda: algo(data))
-                rows.append([name, n, SEED, rep, "run", sec, out])
+    for dataset, dup in DATASETS.items():
+        for m in SIZES:
+            data = synthetic_values(m, SEED, dup)
+            versions = {n: f for n, f in VERSIONS.items() if (dataset, n, m) not in SKIP}
+            outputs = {}
+            for name, sort in versions.items():            # unrecorded warm-up
+                synthetic_values(m, SEED, dup)
+                outputs[name] = sort(data, SEED)[0]
+            if len(outputs) == 2:
+                print(f"{dataset} m={m}: v1 and v2 sorted lists identical: {outputs['v1'] == outputs['v2']}")
+            for rep in range(1, REPEATS + 1):
+                for name, sort in versions.items():
+                    sec, _ = timed(lambda: synthetic_values(m, SEED, dup))
+                    rows.append([dataset, name, m, SEED, rep, "generate", sec, ""])
+                    sec, (_, c) = timed(lambda: sort(data, SEED))
+                    rows.append([dataset, name, m, SEED, rep, "sort", sec, c])
+
     with open("results.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["version", "n", "seed", "repeat", "phase", "seconds", "result"])  # EXAM: task's columns
+        w.writerow(["dataset", "version", "m", "seed", "repeat", "phase", "seconds", "comparisons"])
         w.writerows(rows)
 
-    for name in VERSIONS:
-        for n in SIZES:
-            med = statistics.median(r[5] for r in rows if r[0] == name and r[1] == n and r[4] == "run")
-            print(f"{name:4} n={n:>8} run median {med:.4f} s  ({med / n * 1e9:.0f} ns per item)")
-
-
-def peak_bytes(f):   # EXAM: delete (and the tracemalloc import) if the task asks for no memory
-    """Peak traced bytes of one call, measured separately from timing (optional)."""
-    tracemalloc.start()
-    f()
-    peak = tracemalloc.get_traced_memory()[1]
-    tracemalloc.stop()
-    return peak
+    print("| dataset | m | version | median sort s | comparisons |")
+    print("|---|---|---|---|---|")
+    for dataset in DATASETS:
+        for m in SIZES:
+            for name in VERSIONS:
+                sort_rows = [r for r in rows if r[:3] == [dataset, name, m] and r[5] == "sort"]
+                if sort_rows:
+                    med = statistics.median(r[6] for r in sort_rows)
+                    counts = {r[7] for r in sort_rows}
+                    print(f"| {dataset} | {m:,} | {name} | {med:.4f} | {', '.join(f'{c:,}' for c in counts)} |")
+                else:
+                    print(f"| {dataset} | {m:,} | {name} | not run | |")
 
 
 if __name__ == "__main__":
